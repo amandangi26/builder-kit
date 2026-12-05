@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080F24">
+  <link rel="icon" type="image/jpeg" href="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&amp;w=128&amp;q=75">
+  <meta name="description" content="Vasudev AI Builder Kit — Discover real-world problems, explore ambitious AI projects, and start building with Google AI tools.">
+  <meta property="og:title" content="AI Builder Kit | Vasudev AI">
+  <meta property="og:description" content="Stop prompting. Start building. Explore projects, real-world problems, AI tools and developer resources.">
+  <title>AI Builder Kit | Vasudev AI × KRYPTON</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <!-- NAVIGATION -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="brand">
+        <img
+          src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=828&q=75"
+          alt="Vasudev AI"
+          class="brand-logo"
+        >
+        <span class="brand-divider"></span>
+        <span class="brand-label">BUILDER KIT</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#projects">Projects</a>
+        <a href="#problems">Problems</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#resources" class="nav-cta">Resources <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          KRYPTON × VASUDEV AI
+          <span class="eyebrow-line"></span>
+          <span>BUILDER EDITION 2026</span>
+        </div>
+
+        <h1>
+          Stop prompting.<br>
+          <span class="gradient-text">Start building.</span>
+        </h1>
+
+        <p class="hero-description">
+          Your starting point for building meaningful AI products.
+          Explore ambitious projects, discover real-world problems,
+          access development prompts, and turn ideas into working solutions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            Explore projects <span>↗</span>
+          </a>
+          <a href="#problems" class="btn btn-secondary">
+            Find a problem
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span><i></i> Google-first ecosystem</span>
+          <span><i></i> Practical resources</span>
+          <span><i></i> Built for creators</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-grid"></div>
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+
+        <div class="terminal-card">
+          <div class="terminal-top">
+            <div class="terminal-dots"><i></i><i></i><i></i></div>
+            <span>builder.config</span>
+            <span class="terminal-status">ACTIVE</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="syntax-keyword">const</span> builder = {</p>
+            <p class="indent">mindset: <span class="syntax-value">"problem-first"</span>,</p>
+            <p class="indent">intelligence: <span class="syntax-value">"Gemini"</span>,</p>
+            <p class="indent">environment: <span class="syntax-value">"Antigravity"</span>,</p>
+            <p class="indent">mission: <span class="syntax-value">"build real things"</span>,</p>
+            <p class="indent">status: <span class="syntax-cyan">"building"</span></p>
+            <p>};</p>
+            <div class="terminal-bottom">
+              <span class="terminal-check">✓</span>
+              <span>Ready to create something meaningful.</span>
+              <span class="cursor"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-chip chip-one">AI + ENGINEERING</div>
+        <div class="floating-chip chip-two">IDEA → PRODUCT</div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats container">
+      <div class="stat">
+        <strong>01</strong>
+        <span>Find a problem</span>
+      </div>
+      <div class="stat">
+        <strong>02</strong>
+        <span>Design a solution</span>
+      </div>
+      <div class="stat">
+        <strong>03</strong>
+        <span>Build with AI</span>
+      </div>
+      <div class="stat">
+        <strong>04</strong>
+        <span>Ship your product</span>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section container" id="projects">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">01 / PROJECT LAB</div>
+          <h2>Ideas worth <span class="gradient-text">building.</span></h2>
+          <p>Not another basic chatbot. Explore projects with real users, meaningful functionality and room to grow.</p>
+        </div>
+        <span class="section-count">PROJECT COLLECTION</span>
+      </div>
+
+      <div class="filter-bar" id="projectFilters">
+        <button class="filter-btn active" data-filter="all">All projects</button>
+        <button class="filter-btn" data-filter="education">Education</button>
+        <button class="filter-btn" data-filter="health">Health</button>
+        <button class="filter-btn" data-filter="agriculture">Agriculture</button>
+        <button class="filter-btn" data-filter="civic">Civic tech</button>
+        <button class="filter-btn" data-filter="environment">Environment</button>
+        <button class="filter-btn" data-filter="developer">Developer tools</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
+
+        <article class="project-card" data-category="agriculture">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 001</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌁</div>
+          <h3>Krishi Intelligence</h3>
+          <p>An intelligent agricultural decision-support platform combining weather, crop information, local market data and multilingual AI assistance.</p>
+          <div class="tag-list"><span>Gemini</span><span>Weather APIs</span><span>Maps</span><span>Firebase</span></div>
+          <div class="card-footer">
+            <span>AGRICULTURE · AI</span>
+            <button class="text-btn" data-prompt="krishi">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="health">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 002</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌘</div>
+          <h3>Health Records Intelligence</h3>
+          <p>A privacy-conscious document assistant that organizes medical records, extracts timelines and explains medical terminology without replacing clinicians.</p>
+          <div class="tag-list"><span>Gemini</span><span>Document AI</span><span>RAG</span><span>Firebase</span></div>
+          <div class="card-footer">
+            <span>HEALTH · DOCUMENT AI</span>
+            <button class="text-btn" data-prompt="health">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="education">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 003</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌬</div>
+          <h3>Personalized Learning OS</h3>
+          <p>A learning environment that identifies knowledge gaps, adapts learning paths and tracks student progress across subjects and languages.</p>
+          <div class="tag-list"><span>Gemini</span><span>RAG</span><span>Analytics</span><span>Firebase</span></div>
+          <div class="card-footer">
+            <span>EDUCATION · PERSONALIZATION</span>
+            <button class="text-btn" data-prompt="learning">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="civic">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 004</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">◎</div>
+          <h3>JanSetu — Civic Intelligence</h3>
+          <p>A multilingual civic platform that helps people discover public services, understand eligibility requirements and track service requests.</p>
+          <div class="tag-list"><span>Gemini</span><span>RAG</span><span>Maps</span><span>Workflows</span></div>
+          <div class="card-footer">
+            <span>CIVIC TECH · PUBLIC SERVICES</span>
+            <button class="text-btn" data-prompt="civic">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="environment">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 005</span>
+            <span class="difficulty difficulty-intermediate">INTERMEDIATE+</span>
+          </div>
+          <div class="project-icon">⌇</div>
+          <h3>Urban Waste Intelligence</h3>
+          <p>A community-powered waste reporting and operations platform with image classification, location mapping, route planning and resolution tracking.</p>
+          <div class="tag-list"><span>Gemini Vision</span><span>Maps</span><span>Firebase</span><span>Analytics</span></div>
+          <div class="card-footer">
+            <span>ENVIRONMENT · SMART CITIES</span>
+            <button class="text-btn" data-prompt="waste">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="developer">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 006</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌘</div>
+          <h3>Repository Intelligence</h3>
+          <p>An engineering assistant that maps codebases, explains architecture, traces dependencies and helps developers investigate bugs with source references.</p>
+          <div class="tag-list"><span>Gemini</span><span>Embeddings</span><span>GitHub API</span><span>RAG</span></div>
+          <div class="card-footer">
+            <span>DEVELOPER TOOLS · AGENTS</span>
+            <button class="text-btn" data-prompt="repository">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="civic">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 007</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌖</div>
+          <h3>Disaster Response Network</h3>
+          <p>A verified incident coordination system for reporting local emergencies, mapping needs, organizing resources and sharing trusted updates.</p>
+          <div class="tag-list"><span>Geospatial</span><span>Gemini</span><span>Realtime DB</span><span>Alerts</span></div>
+          <div class="card-footer">
+            <span>PUBLIC SAFETY · RESPONSE</span>
+            <button class="text-btn" data-prompt="disaster">Explore project ↗</button>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="health">
+          <div class="card-top">
+            <span class="card-index">PROJECT / 008</span>
+            <span class="difficulty difficulty-advanced">ADVANCED</span>
+          </div>
+          <div class="project-icon">⌗</div>
+          <h3>Clinical Research Navigator</h3>
+          <p>A research discovery workspace that indexes public research papers, compares findings and generates cited evidence summaries for researchers.</p>
+          <div class="tag-list"><span>Gemini</span><span>Research APIs</span><span>RAG</span><span>Citations</span></div>
+          <div class="card-footer">
+            <span>RESEARCH · KNOWLEDGE AI</span>
+            <button class="text-btn" data-prompt="research">Explore project ↗</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PROBLEMS -->
+    <section class="section problems-section" id="problems">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">02 / PROBLEM DISCOVERY</div>
+            <h2>Real problems. <span class="gradient-text">Real impact.</span></h2>
+            <p>Start with evidence, understand the people affected, and build solutions around actual needs.</p>
+          </div>
+          <span class="section-count">RESEARCH-INSPIRED</span>
+        </div>
+
+        <div class="problem-list">
+
+          <article class="problem-item">
+            <div class="problem-number">01</div>
+            <div class="problem-content">
+              <span class="problem-domain">AGRICULTURE & INFORMATION ACCESS</span>
+              <h3>Farmers need better access to actionable agricultural information.</h3>
+              <p>Weather, pest, market and farm-planning information can be fragmented or difficult to act on. Design a localized decision-support system rather than another generic chatbot.</p>
+              <div class="problem-meta"><span>Potential users: Farmers, cooperatives, extension workers</span><a href="https://www.worldbank.org/ext/en/agriconnect/faq" target="_blank" rel="noopener">World Bank research ↗</a></div>
+            </div>
+            <button class="problem-build" data-prompt="krishi">Build this ↗</button>
+          </article>
+
+          <article class="problem-item">
+            <div class="problem-number">02</div>
+            <div class="problem-content">
+              <span class="problem-domain">LANGUAGE & DIGITAL INCLUSION</span>
+              <h3>Digital information is not equally accessible across languages.</h3>
+              <p>Many languages remain underrepresented online. Build tools for multilingual discovery, speech interfaces, local-language knowledge and accessible digital services.</p>
+              <div class="problem-meta"><span>Potential users: Regional-language communities, students, citizens</span><a href="https://www.unesco.org/en/articles/internet-access-unesco-and-icann-join-forces-improve-linguistic-diversity-online" target="_blank" rel="noopener">UNESCO research ↗</a></div>
+            </div>
+            <button class="problem-build" data-prompt="civic">Build this ↗</button>
+          </article>
+
+          <article class="problem-item">
+            <div class="problem-number">03</div>
+            <div class="problem-content">
+              <span class="problem-domain">ENVIRONMENT & MUNICIPAL SERVICES</span>
+              <h3>Waste generation is growing faster than sustainable management.</h3>
+              <p>Communities need better reporting, segregation awareness, collection visibility and operational coordination. Build a platform connecting residents and waste-management teams.</p>
+              <div class="problem-meta"><span>Potential users: Residents, municipalities, waste operators</span><a href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener">UNEP report ↗</a></div>
+            </div>
+            <button class="problem-build" data-prompt="waste">Build this ↗</button>
+          </article>
+
+          <article class="problem-item">
+            <div class="problem-number">04</div>
+            <div class="problem-content">
+              <span class="problem-domain">DISASTER PREPAREDNESS</span>
+              <h3>Warnings must translate into coordinated action.</h3>
+              <p>Early-warning systems need connected risk knowledge, monitoring, communication and preparedness. Explore a community-level platform for verified reports and resource coordination.</p>
+              <div class="problem-meta"><span>Potential users: Communities, responders, local authorities</span><a href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener">UNDRR report ↗</a></div>
+            </div>
+            <button class="problem-build" data-prompt="disaster">Build this ↗</button>
+          </article>
+
+          <article class="problem-item">
+            <div class="problem-number">05</div>
+            <div class="problem-content">
+              <span class="problem-domain">EDUCATION & KNOWLEDGE ACCESS</span>
+              <h3>Learning resources need to adapt to individual knowledge gaps.</h3>
+              <p>Students often work with disconnected notes, textbooks and assessments. Explore a system that maps learning outcomes, identifies gaps and creates explainable personalized study paths.</p>
+              <div class="problem-meta"><span>Potential users: Students, teachers, institutions</span><a href="https://www.unesco.org/en/global-roadmap-multilingualism" target="_blank" rel="noopener">UNESCO digital inclusion ↗</a></div>
+            </div>
+            <button class="problem-build" data-prompt="learning">Build this ↗</button>
+          </article>
+
+        </div>
+
+        <div class="research-note">
+          <span>RESEARCH NOTE</span>
+          These are problem areas derived from published institutional research, not claims that one software product alone can solve them. Validate the local need through interviews and field research before building.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMPTS -->
+    <section class="section container" id="prompts">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">03 / PROMPT ENGINEERING</div>
+          <h2>Think clearly. <span class="gradient-text">Build intentionally.</span></h2>
+          <p>Use these prompts as starting points. Give your AI coding agent context, constraints and measurable outcomes.</p>
+        </div>
+      </div>
+
+      <div class="prompt-layout">
+        <div class="prompt-tabs">
+          <button class="prompt-tab active" data-tab="discovery">01 · Problem discovery</button>
+          <button class="prompt-tab" data-tab="architecture">02 · Architecture</button>
+          <button class="prompt-tab" data-tab="build">03 · Development</button>
+          <button class="prompt-tab" data-tab="review">04 · Code review</button>
+          <button class="prompt-tab" data-tab="deploy">05 · Deployment</button>
+        </div>
+
+        <div class="prompt-panel">
+          <div class="prompt-panel-top">
+            <div>
+              <span class="section-kicker">COPY-READY PROMPT</span>
+              <h3 id="promptTitle">Understand the problem before coding</h3>
+            </div>
+            <span class="code-label">AI BUILDER</span>
+          </div>
+          <pre class="prompt-code"><code id="promptText">Act as a product researcher and senior software engineer.
+
+I want to solve this problem:
+[DESCRIBE THE REAL PROBLEM]
+
+Do not start coding.
+
+First:
+1. Identify the target users and their actual pain points.
+2. Separate verified facts from assumptions.
+3. Suggest questions for user interviews.
+4. Analyze existing alternatives and their limitations.
+5. Define a realistic MVP and measurable success criteria.
+6. Identify privacy, safety and accessibility concerns.
+
+Return a structured product discovery document.
+Challenge weak assumptions instead of agreeing with everything.</code></pre>
+          <div class="prompt-panel-footer">
+            <span>Replace bracketed text with your project context.</span>
+            <button class="btn btn-primary copy-btn" id="copyPrompt">Copy prompt <span>⧉</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLKIT -->
+    <section class="section toolkit-section" id="toolkit">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">04 / DEVELOPER TOOLKIT</div>
+            <h2>Your builder <span class="gradient-text">stack.</span></h2>
+            <p>A Google-first toolkit for planning, coding, integrating AI and shipping applications.</p>
+          </div>
+          <span class="section-count">TOOLS & DOCUMENTATION</span>
+        </div>
+
+        <div class="tool-grid">
+          <a class="tool-card featured-tool" href="https://antigravity.google/" target="_blank" rel="noopener">
+            <span class="tool-category">AI DEVELOPMENT ENVIRONMENT</span>
+            <div class="tool-icon"><img src="assets/logos/google-g.png" alt="Google logo"></div>
+            <h3>Google Antigravity</h3>
+            <p>Agent-assisted coding, project implementation, debugging and development workflows.</p>
+            <span class="tool-link">Explore Antigravity ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://aistudio.google.com/" target="_blank" rel="noopener">
+            <span class="tool-category">MODEL PLAYGROUND</span>
+            <div class="tool-icon"><img src="assets/logos/google-g.png" alt="Google logo"></div>
+            <h3>Google AI Studio</h3>
+            <p>Experiment with Gemini models, test prompts and prototype AI experiences.</p>
+            <span class="tool-link">Open AI Studio ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">
+            <span class="tool-category">AI INTEGRATION</span>
+            <div class="tool-icon"><img src="assets/logos/googlegemini.svg" alt="Gemini logo"></div>
+            <h3>Gemini API</h3>
+            <p>Connect model capabilities to your own applications through APIs.</p>
+            <span class="tool-link">Read documentation ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://firebase.google.com/docs" target="_blank" rel="noopener">
+            <span class="tool-category">BACKEND PLATFORM</span>
+            <div class="tool-icon"><img src="assets/logos/firebase.svg" alt="Firebase logo"></div>
+            <h3>Firebase</h3>
+            <p>Authentication, Firestore, storage and application services.</p>
+            <span class="tool-link">Explore Firebase ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://cloud.google.com/run/docs" target="_blank" rel="noopener">
+            <span class="tool-category">DEPLOYMENT</span>
+            <div class="tool-icon"><img src="assets/logos/googlecloud.svg" alt="Google Cloud logo"></div>
+            <h3>Google Cloud Run</h3>
+            <p>Deploy containerized services and backend applications.</p>
+            <span class="tool-link">Read documentation ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://github.com/" target="_blank" rel="noopener">
+            <span class="tool-category">VERSION CONTROL</span>
+            <div class="tool-icon github-tool-icon"><img src="assets/logos/github.svg" alt="GitHub logo"></div>
+            <h3>GitHub</h3>
+            <p>Manage repositories, track changes and collaborate with developers.</p>
+            <span class="tool-link">Explore GitHub ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://developers.google.com/maps" target="_blank" rel="noopener">
+            <span class="tool-category">GEOSPATIAL</span>
+            <div class="tool-icon"><img src="assets/logos/googlemaps.svg" alt="Google Maps Platform logo"></div>
+            <h3>Google Maps Platform</h3>
+            <p>Build location-aware applications and mapping experiences.</p>
+            <span class="tool-link">Explore Maps ↗</span>
+          </a>
+
+          <a class="tool-card" href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener">
+            <span class="tool-category">AGENT WORKFLOWS</span>
+            <div class="tool-icon"><img src="assets/logos/googlegemini.svg" alt="Gemini logo"></div>
+            <h3>Gemini Function Calling</h3>
+            <p>Connect model decisions to application-defined tools and functions.</p>
+            <span class="tool-link">Read documentation ↗</span>
+          </a>
+        </div>
+
+        <div class="free-tier-note">
+          <strong>About free tiers:</strong> Availability, quotas, model access, regional support and billing conditions change. Always check official pricing. Never expose API keys in frontend code.
+          <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section container" id="roadmap">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">05 / BUILD ROADMAP</div>
+          <h2>From zero to <span class="gradient-text">shipped.</span></h2>
+          <p>A practical sequence you can follow for your first serious AI-powered product.</p>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <article class="roadmap-step">
+          <span class="roadmap-number">01</span>
+          <div><h3>Discover</h3><p>Interview users, understand the pain point, research alternatives and validate demand.</p><span>OUTPUT: PROBLEM BRIEF</span></div>
+        </article>
+        <article class="roadmap-step">
+          <span class="roadmap-number">02</span>
+          <div><h3>Design</h3><p>Define user journeys, feature priorities, data requirements and architecture.</p><span>OUTPUT: PRODUCT SPECIFICATION</span></div>
+        </article>
+        <article class="roadmap-step">
+          <span class="roadmap-number">03</span>
+          <div><h3>Build</h3><p>Use Antigravity to implement features incrementally. Review every important code change.</p><span>OUTPUT: WORKING MVP</span></div>
+        </article>
+        <article class="roadmap-step">
+          <span class="roadmap-number">04</span>
+          <div><h3>Integrate</h3><p>Connect Gemini API, databases, authentication and external services securely.</p><span>OUTPUT: CONNECTED PRODUCT</span></div>
+        </article>
+        <article class="roadmap-step">
+          <span class="roadmap-number">05</span>
+          <div><h3>Validate</h3><p>Test real workflows, edge cases, accessibility, privacy and security.</p><span>OUTPUT: VERIFIED RELEASE</span></div>
+        </article>
+        <article class="roadmap-step">
+          <span class="roadmap-number">06</span>
+          <div><h3>Ship & Learn</h3><p>Deploy, collect feedback, monitor usage and improve based on evidence.</p><span>OUTPUT: LIVE PRODUCT</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="section resources-section" id="resources">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">06 / LEARNING LIBRARY</div>
+            <h2>Keep <span class="gradient-text">exploring.</span></h2>
+            <p>Official documentation and references to continue learning beyond this masterclass.</p>
+          </div>
+        </div>
+
+        <div class="resource-list">
+          <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener"><span>01</span><div><strong>Gemini API documentation</strong><small>Models, API integration and capabilities</small></div><b>↗</b></a>
+          <a href="https://ai.google.dev/gemini-api/docs/embeddings" target="_blank" rel="noopener"><span>02</span><div><strong>Embeddings</strong><small>Semantic search and retrieval foundations</small></div><b>↗</b></a>
+          <a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener"><span>03</span><div><strong>Function calling</strong><small>Connect AI to tools and application functions</small></div><b>↗</b></a>
+          <a href="https://firebase.google.com/docs" target="_blank" rel="noopener"><span>04</span><div><strong>Firebase documentation</strong><small>Backend, authentication and databases</small></div><b>↗</b></a>
+          <a href="https://docs.github.com/" target="_blank" rel="noopener"><span>05</span><div><strong>GitHub documentation</strong><small>Version control and collaboration</small></div><b>↗</b></a>
+          <a href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span>06</span><div><strong>MDN Web Docs</strong><small>HTML, CSS and JavaScript fundamentals</small></div><b>↗</b></a>
+          <a href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener"><span>07</span><div><strong>UNEP — Waste Management Outlook</strong><small>Environmental problem research</small></div><b>↗</b></a>
+          <a href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener"><span>08</span><div><strong>UNDRR — Early Warning Systems</strong><small>Disaster preparedness research</small></div><b>↗</b></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final-cta container">
+      <div class="cta-box">
+        <div class="section-kicker">YOUR NEXT STEP</div>
+        <h2>Ideas are everywhere.<br><span class="gradient-text">Builders make them real.</span></h2>
+        <p>Choose one problem. Talk to real users. Build a solution. Share what you create.</p>
+        <a href="#projects" class="btn btn-primary">Start your first project ↗</a>
+        <div class="cta-brand">VASUDEV AI <span>·</span> WHERE INTELLIGENCE MEETS INNOVATION</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROMPT MODAL -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <span class="section-kicker">PROJECT BLUEPRINT</span>
+      <h2 id="modalTitle">Project blueprint</h2>
+      <p id="modalDescription"></p>
+
+      <div class="modal-block">
+        <span>PROPOSED FEATURES</span>
+        <ul id="modalFeatures"></ul>
+      </div>
+
+      <div class="modal-block">
+        <span>MASTER DEVELOPMENT PROMPT</span>
+        <pre><code id="modalPrompt"></code></pre>
+        <button class="btn btn-primary" id="copyProjectPrompt">Copy development prompt ⧉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=828&q=75" alt="Vasudev AI">
+        <span>Vasudev AI</span>
+      </div>
+      <p>Where Intelligence Meets Innovation.</p>
+      <div class="footer-bottom">
+        <span>© 2026 Vasudev AI. Community learning resource.</span>
+        <a href="https://www.vasudevai.in/" target="_blank" rel="noopener">vasudevai.in ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+</body>
+</html>
