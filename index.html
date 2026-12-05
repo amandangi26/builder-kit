@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,615 +5,1369 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080F24">
   <link rel="icon" type="image/jpeg" href="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&amp;w=128&amp;q=75">
-  <meta name="description" content="Vasudev AI Builder Kit — Discover real-world problems, explore ambitious AI projects, and start building with Google AI tools.">
+  <meta name="description" content="Vasudev AI Builder Kit ? Discover real-world problems, explore ambitious AI projects, and start building with Google AI tools.">
   <meta property="og:title" content="AI Builder Kit | Vasudev AI">
   <meta property="og:description" content="Stop prompting. Start building. Explore projects, real-world problems, AI tools and developer resources.">
-  <title>AI Builder Kit | Vasudev AI × KRYPTON</title>
-
+  <title>AI Builder Kit | Vasudev AI ? KRYPTON</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- LOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <img src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=256&q=75" alt="" class="loader-logo">
+        <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="54" class="loader-ring-track"/>
+          <circle cx="60" cy="60" r="54" class="loader-ring-fill"/>
+        </svg>
+      </div>
+      <div class="loader-wordmark">VASUDEV AI</div>
+      <div class="loader-sub">BUILDER KIT ? INITIALIZING</div>
+    </div>
+  </div>
 
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="grid-noise" aria-hidden="true"></div>
 
-  <!-- NAVIGATION -->
-  <header class="header">
-    <nav class="nav container">
-      <a href="#home" class="brand">
-        <img
-          src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=828&q=75"
-          alt="Vasudev AI"
-          class="brand-logo"
-        >
-        <span class="brand-divider"></span>
-        <span class="brand-label">BUILDER KIT</span>
+  <!-- NAVBAR -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-bar" aria-label="Primary">
+      <a href="#home" class="brand" aria-label="Vasudev AI Builder Kit home">
+        <img src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=256&q=75" alt="Vasudev AI" class="brand-mark">
+        <span class="brand-name">BUILDER KIT</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <div class="nav-center" id="navCenter">
+        <a class="nav-link" href="#projects">Explore</a>
+        <a class="nav-link" href="#problems">Problems</a>
+        <a class="nav-link" href="#prompts">Prompts</a>
+        <a class="nav-link" href="#toolkit">Toolkit</a>
+        <a class="nav-link" href="#resources">Resources</a>
+      </div>
 
-      <div class="nav-links" id="navLinks">
-        <a href="#projects">Projects</a>
-        <a href="#problems">Problems</a>
-        <a href="#prompts">Prompts</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="#resources" class="nav-cta">Resources <span>↗</span></a>
+      <div class="nav-actions">
+        <button class="cmd-trigger" id="openSearch" aria-label="Open search (Ctrl K)" aria-haspopup="dialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="cmd-trigger-text">Search</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+        <a class="nav-build" href="#projects">Start building <span aria-hidden="true">?</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
       </div>
     </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a class="mobile-link" href="#projects">Explore</a>
+      <a class="mobile-link" href="#problems">Problems</a>
+      <a class="mobile-link" href="#prompts">Prompts</a>
+      <a class="mobile-link" href="#toolkit">Toolkit</a>
+      <a class="mobile-link" href="#roadmap">Roadmap</a>
+      <a class="mobile-link" href="#resources">Resources</a>
+      <button class="mobile-search" id="openSearchMobile">
+        <span>Search everything</span><kbd>Ctrl K</kbd>
+      </button>
+    </div>
   </header>
 
-  <main>
-
-    <!-- HERO -->
-    <section class="hero container" id="home">
-      <div class="hero-content">
-        <div class="eyebrow">
-          <span class="live-dot"></span>
-          KRYPTON × VASUDEV AI
-          <span class="eyebrow-line"></span>
-          <span>BUILDER EDITION 2026</span>
+  <!-- SEARCH / COMMAND PALETTE -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search builder kit">
+      <div class="search-top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search projects, prompts, tools, resources..." autocomplete="off" spellcheck="false">
+        <button class="search-close" id="closeSearch" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-body" id="searchResults">
+        <div class="search-group">
+          <div class="search-group-label">QUICK JUMPS</div>
+          <button class="search-item" data-search-go="#projects"><span class="search-item-icon">01</span><span class="search-item-text"><strong>Project Lab</strong><small>8 ambitious AI project blueprints</small></span><span class="search-item-type">Section</span></button>
+          <button class="search-item" data-search-go="#problems"><span class="search-item-icon">02</span><span class="search-item-text"><strong>Problem Discovery</strong><small>Real-world problems worth solving</small></span><span class="search-item-type">Section</span></button>
+          <button class="search-item" data-search-go="#prompts"><span class="search-item-icon">03</span><span class="search-item-text"><strong>Prompt Studio</strong><small>Copy-ready engineering prompts</small></span><span class="search-item-type">Section</span></button>
+          <button class="search-item" data-search-go="#toolkit"><span class="search-item-icon">04</span><span class="search-item-text"><strong>Developer Toolkit</strong><small>Google-first builder stack</small></span><span class="search-item-type">Section</span></button>
         </div>
+      </div>
+      <div class="search-foot">
+        <span><kbd>?</kbd><kbd>?</kbd> navigate</span>
+        <span><kbd>?</kbd> open</span>
+        <span><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
 
-        <h1>
-          Stop prompting.<br>
-          <span class="gradient-text">Start building.</span>
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-glow hero-glow-a"></div>
+      <div class="hero-glow hero-glow-b"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          KRYPTON ? VASUDEV AI
+          <span class="eyebrow-sep"></span>
+          BUILDER EDITION 2026
+        </p>
+
+        <h1 class="hero-title">
+          <span class="hero-line">Stop prompting.</span>
+          <span class="hero-line hero-line-gradient">Start building.</span>
         </h1>
 
-        <p class="hero-description">
+        <p class="hero-lead">
           Your starting point for building meaningful AI products.
-          Explore ambitious projects, discover real-world problems,
-          access development prompts, and turn ideas into working solutions.
+          Explore ambitious projects, discover real-world problems, access development prompts, and turn ideas into working solutions.
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            Explore projects <span>↗</span>
+          <a href="#projects" class="btn-primary">
+            <span>Explore projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
-          <a href="#problems" class="btn btn-secondary">
-            Find a problem
+          <a href="#problems" class="btn-ghost">
+            <span>Find a problem</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
           </a>
         </div>
 
-        <div class="hero-meta">
-          <span><i></i> Google-first ecosystem</span>
-          <span><i></i> Practical resources</span>
-          <span><i></i> Built for creators</span>
+        <div class="hero-proof">
+          <div class="proof-item"><span class="proof-value">8</span><span class="proof-label">Project blueprints</span></div>
+          <div class="proof-divider"></div>
+          <div class="proof-item"><span class="proof-value">5</span><span class="proof-label">Real problem domains</span></div>
+          <div class="proof-divider"></div>
+          <div class="proof-item"><span class="proof-value">6</span><span class="proof-label">Build stages</span></div>
+          <div class="proof-divider"></div>
+          <div class="proof-item"><span class="proof-value">Google</span><span class="proof-label">First ecosystem</span></div>
         </div>
-      </div>
 
-      <div class="hero-visual">
-        <div class="visual-grid"></div>
-        <div class="visual-orbit orbit-one"></div>
-        <div class="visual-orbit orbit-two"></div>
-
-        <div class="terminal-card">
-          <div class="terminal-top">
-            <div class="terminal-dots"><i></i><i></i><i></i></div>
-            <span>builder.config</span>
-            <span class="terminal-status">ACTIVE</span>
+        <!-- INTERACTIVE ENGINEERING CANVAS -->
+        <div class="engine-canvas" id="engineCanvas">
+          <div class="canvas-top">
+            <div class="canvas-top-left">
+              <span class="canvas-pip"></span>
+              <span class="canvas-title">Builder's Operating System</span>
+              <span class="canvas-badge">LIVE</span>
+            </div>
+            <div class="canvas-top-right">
+              <span class="canvas-hint">Hover nodes to explore</span>
+            </div>
           </div>
-          <div class="terminal-body">
-            <p><span class="syntax-keyword">const</span> builder = {</p>
-            <p class="indent">mindset: <span class="syntax-value">"problem-first"</span>,</p>
-            <p class="indent">intelligence: <span class="syntax-value">"Gemini"</span>,</p>
-            <p class="indent">environment: <span class="syntax-value">"Antigravity"</span>,</p>
-            <p class="indent">mission: <span class="syntax-value">"build real things"</span>,</p>
-            <p class="indent">status: <span class="syntax-cyan">"building"</span></p>
-            <p>};</p>
-            <div class="terminal-bottom">
-              <span class="terminal-check">✓</span>
-              <span>Ready to create something meaningful.</span>
-              <span class="cursor"></span>
+          <div class="canvas-viewport">
+            <svg class="canvas-svg" id="canvasSvg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#1AE2FA" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#1AE2FA" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1AE2FA" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#1AE2FA" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#1AE2FA" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- grid -->
+              <g class="canvas-grid-lines" opacity="0.35">
+                <path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200M0 350H1200" stroke="#8B9BB8" stroke-opacity="0.12" stroke-width="1"/>
+                <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420M800 0V420M900 0V420M1000 0V420M1100 0V420" stroke="#8B9BB8" stroke-opacity="0.07" stroke-width="1"/>
+              </g>
+              <!-- connections -->
+              <g class="canvas-connections" stroke="#1AE2FA" stroke-width="1.2" fill="none">
+                <path class="conn" data-from="problem" data-to="idea" d="M220 210 C 320 210, 340 150, 430 150"/>
+                <path class="conn" data-from="problem" data-to="data" d="M220 210 C 320 210, 340 280, 430 290"/>
+                <path class="conn" data-from="idea" data-to="core" d="M520 150 C 580 150, 590 210, 640 210"/>
+                <path class="conn" data-from="data" data-to="core" d="M520 290 C 580 290, 590 210, 640 210"/>
+                <path class="conn" data-from="core" data-to="ship" d="M760 210 C 830 210, 860 150, 940 150"/>
+                <path class="conn" data-from="core" data-to="learn" d="M760 210 C 830 210, 860 290, 940 290"/>
+              </g>
+              <!-- animated pulses -->
+              <g class="canvas-pulses" filter="url(#softGlow)">
+                <circle r="3" fill="#1AE2FA" class="pulse pulse-a"><animateMotion dur="4s" repeatCount="indefinite" path="M220 210 C 320 210, 340 150, 430 150 C 580 150, 590 210, 640 210 C 830 210, 860 150, 940 150"/></circle>
+                <circle r="2.5" fill="#8BF3FF" class="pulse pulse-b"><animateMotion dur="5s" repeatCount="indefinite" path="M220 210 C 320 210, 340 280, 430 290 C 580 290, 590 210, 640 210 C 830 210, 860 290, 940 290"/></circle>
+                <circle r="2" fill="#1AE2FA" class="pulse pulse-c"><animateMotion dur="6s" repeatCount="indefinite" begin="1.5s" path="M220 210 C 320 210, 340 150, 430 150 C 580 150, 590 210, 640 210"/></circle>
+              </g>
+              <!-- nodes -->
+              <g class="node" data-node="problem" transform="translate(160,210)">
+                <circle r="46" fill="#0D1A32" stroke="#1AE2FA" stroke-width="1.2" stroke-opacity="0.45"/>
+                <circle r="46" fill="none" stroke="#1AE2FA" stroke-width="1" class="node-pulse-ring"/>
+                <circle r="4" fill="#1AE2FA" cx="0" cy="-10"/>
+                <path d="M-8 6h16M-5 12h10" stroke="#1AE2FA" stroke-width="1.2" stroke-linecap="round"/>
+                <text x="0" y="72" text-anchor="middle" class="node-label">PROBLEM</text>
+              </g>
+              <g class="node" data-node="idea" transform="translate(475,150)">
+                <circle r="38" fill="#0D1A32" stroke="#8B9BB8" stroke-width="1" stroke-opacity="0.5"/>
+                <path d="M-8-2l8-8 8 8-8 8z" stroke="#1AE2FA" stroke-width="1.2" fill="none"/>
+                <text x="0" y="62" text-anchor="middle" class="node-label">IDEA</text>
+              </g>
+              <g class="node" data-node="data" transform="translate(475,290)">
+                <circle r="38" fill="#0D1A32" stroke="#8B9BB8" stroke-width="1" stroke-opacity="0.5"/>
+                <ellipse cx="0" cy="-6" rx="11" ry="4" stroke="#1AE2FA" stroke-width="1.1" fill="none"/>
+                <path d="M-11-6v12c0 2.2 4.9 4 11 4s11-1.8 11-4V-6" stroke="#1AE2FA" stroke-width="1.1" fill="none"/>
+                <text x="0" y="62" text-anchor="middle" class="node-label">CONTEXT</text>
+              </g>
+              <g class="node node-core" data-node="core" transform="translate(700,210)">
+                <circle r="58" fill="#0E1E3A" stroke="#1AE2FA" stroke-width="1.5" stroke-opacity="0.7"/>
+                <circle r="68" fill="none" stroke="#1AE2FA" stroke-width="0.8" stroke-opacity="0.2" stroke-dasharray="4 6" class="node-orbit"/>
+                <circle r="28" fill="none" stroke="#1AE2FA" stroke-width="1" stroke-opacity="0.35"/>
+                <path d="M-10 0l6 6 14-14" stroke="#1AE2FA" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="0" y="84" text-anchor="middle" class="node-label node-label-core">BUILD</text>
+              </g>
+              <g class="node" data-node="ship" transform="translate(985,150)">
+                <circle r="38" fill="#0D1A32" stroke="#8B9BB8" stroke-width="1" stroke-opacity="0.5"/>
+                <path d="M-8 8l6-6 4 4 10-12" stroke="#1AE2FA" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="0" y="62" text-anchor="middle" class="node-label">SHIP</text>
+              </g>
+              <g class="node" data-node="learn" transform="translate(985,290)">
+                <circle r="38" fill="#0D1A32" stroke="#8B9BB8" stroke-width="1" stroke-opacity="0.5"/>
+                <path d="M-10 8V-2l10-6 10 6v10l-10 6z" stroke="#1AE2FA" stroke-width="1.1" fill="none"/>
+                <path d="M0 10V2M-10-2l10 4 10-4" stroke="#1AE2FA" stroke-width="1.1" fill="none"/>
+                <text x="0" y="62" text-anchor="middle" class="node-label">LEARN</text>
+              </g>
+            </svg>
+            <div class="canvas-info" id="canvasInfo">
+              <span class="canvas-info-kicker">SYSTEM NODE</span>
+              <strong id="canvasInfoTitle">Build around a real problem</strong>
+              <p id="canvasInfoText">Every meaningful product starts with a real user, a real constraint, and a problem worth solving.</p>
+            </div>
+          </div>
+          <div class="canvas-footer">
+            <div class="canvas-stats">
+              <span><i class="stat-dot"></i>Problem-first thinking</span>
+              <span><i class="stat-dot"></i>Google-first ecosystem</span>
+              <span><i class="stat-dot"></i>Built for real creators</span>
+            </div>
+            <button class="canvas-config-toggle" id="configToggle" aria-expanded="false" aria-controls="configPanel">
+              <span class="config-toggle-icon">&lt;/&gt;</span>
+              <span>builder.config</span>
+              <svg class="config-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <div class="config-panel" id="configPanel">
+            <div class="config-panel-inner">
+              <div class="config-code">
+                <div class="code-line"><span class="ln">1</span><span class="tok-kw">const</span> <span class="tok-var">builder</span> = {</div>
+                <div class="code-line"><span class="ln">2</span>  <span class="tok-prop">mindset</span>: <span class="tok-str">"problem-first"</span>,</div>
+                <div class="code-line"><span class="ln">3</span>  <span class="tok-prop">intelligence</span>: <span class="tok-str">"Gemini"</span>,</div>
+                <div class="code-line"><span class="ln">4</span>  <span class="tok-prop">environment</span>: <span class="tok-str">"Antigravity"</span>,</div>
+                <div class="code-line"><span class="ln">5</span>  <span class="tok-prop">mission</span>: <span class="tok-str">"build real things"</span>,</div>
+                <div class="code-line"><span class="ln">6</span>  <span class="tok-prop">status</span>: <span class="tok-cyan">"building"</span></div>
+                <div class="code-line"><span class="ln">7</span>};</div>
+                <div class="code-line code-line-dim"><span class="ln">8</span></div>
+                <div class="code-line code-line-dim"><span class="ln">9</span><span class="tok-comment">// Ready to create something meaningful.</span><span class="cursor-blink"></span></div>
+              </div>
+              <div class="config-side">
+                <div class="config-side-label">PRINCIPLES</div>
+                <ul class="config-principles">
+                  <li><span class="principle-check">?</span>Start with real users</li>
+                  <li><span class="principle-check">?</span>Ship small, learn fast</li>
+                  <li><span class="principle-check">?</span>Use AI with intent</li>
+                  <li><span class="principle-check">?</span>Build for real impact</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="floating-chip chip-one">AI + ENGINEERING</div>
-        <div class="floating-chip chip-two">IDEA → PRODUCT</div>
       </div>
+      <a class="hero-scroll" href="#projects" aria-label="Scroll to projects">
+        <span>Scroll</span>
+        <span class="hero-scroll-line"></span>
+      </a>
     </section>
 
-    <!-- STATS -->
-    <section class="stats container">
-      <div class="stat">
-        <strong>01</strong>
-        <span>Find a problem</span>
-      </div>
-      <div class="stat">
-        <strong>02</strong>
-        <span>Design a solution</span>
-      </div>
-      <div class="stat">
-        <strong>03</strong>
-        <span>Build with AI</span>
-      </div>
-      <div class="stat">
-        <strong>04</strong>
-        <span>Ship your product</span>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section container" id="projects">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">01 / PROJECT LAB</div>
-          <h2>Ideas worth <span class="gradient-text">building.</span></h2>
-          <p>Not another basic chatbot. Explore projects with real users, meaningful functionality and room to grow.</p>
-        </div>
-        <span class="section-count">PROJECT COLLECTION</span>
-      </div>
-
-      <div class="filter-bar" id="projectFilters">
-        <button class="filter-btn active" data-filter="all">All projects</button>
-        <button class="filter-btn" data-filter="education">Education</button>
-        <button class="filter-btn" data-filter="health">Health</button>
-        <button class="filter-btn" data-filter="agriculture">Agriculture</button>
-        <button class="filter-btn" data-filter="civic">Civic tech</button>
-        <button class="filter-btn" data-filter="environment">Environment</button>
-        <button class="filter-btn" data-filter="developer">Developer tools</button>
-      </div>
-
-      <div class="project-grid" id="projectGrid">
-
-        <article class="project-card" data-category="agriculture">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 001</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌁</div>
-          <h3>Krishi Intelligence</h3>
-          <p>An intelligent agricultural decision-support platform combining weather, crop information, local market data and multilingual AI assistance.</p>
-          <div class="tag-list"><span>Gemini</span><span>Weather APIs</span><span>Maps</span><span>Firebase</span></div>
-          <div class="card-footer">
-            <span>AGRICULTURE · AI</span>
-            <button class="text-btn" data-prompt="krishi">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="health">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 002</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌘</div>
-          <h3>Health Records Intelligence</h3>
-          <p>A privacy-conscious document assistant that organizes medical records, extracts timelines and explains medical terminology without replacing clinicians.</p>
-          <div class="tag-list"><span>Gemini</span><span>Document AI</span><span>RAG</span><span>Firebase</span></div>
-          <div class="card-footer">
-            <span>HEALTH · DOCUMENT AI</span>
-            <button class="text-btn" data-prompt="health">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="education">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 003</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌬</div>
-          <h3>Personalized Learning OS</h3>
-          <p>A learning environment that identifies knowledge gaps, adapts learning paths and tracks student progress across subjects and languages.</p>
-          <div class="tag-list"><span>Gemini</span><span>RAG</span><span>Analytics</span><span>Firebase</span></div>
-          <div class="card-footer">
-            <span>EDUCATION · PERSONALIZATION</span>
-            <button class="text-btn" data-prompt="learning">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="civic">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 004</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">◎</div>
-          <h3>JanSetu — Civic Intelligence</h3>
-          <p>A multilingual civic platform that helps people discover public services, understand eligibility requirements and track service requests.</p>
-          <div class="tag-list"><span>Gemini</span><span>RAG</span><span>Maps</span><span>Workflows</span></div>
-          <div class="card-footer">
-            <span>CIVIC TECH · PUBLIC SERVICES</span>
-            <button class="text-btn" data-prompt="civic">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="environment">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 005</span>
-            <span class="difficulty difficulty-intermediate">INTERMEDIATE+</span>
-          </div>
-          <div class="project-icon">⌇</div>
-          <h3>Urban Waste Intelligence</h3>
-          <p>A community-powered waste reporting and operations platform with image classification, location mapping, route planning and resolution tracking.</p>
-          <div class="tag-list"><span>Gemini Vision</span><span>Maps</span><span>Firebase</span><span>Analytics</span></div>
-          <div class="card-footer">
-            <span>ENVIRONMENT · SMART CITIES</span>
-            <button class="text-btn" data-prompt="waste">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="developer">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 006</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌘</div>
-          <h3>Repository Intelligence</h3>
-          <p>An engineering assistant that maps codebases, explains architecture, traces dependencies and helps developers investigate bugs with source references.</p>
-          <div class="tag-list"><span>Gemini</span><span>Embeddings</span><span>GitHub API</span><span>RAG</span></div>
-          <div class="card-footer">
-            <span>DEVELOPER TOOLS · AGENTS</span>
-            <button class="text-btn" data-prompt="repository">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="civic">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 007</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌖</div>
-          <h3>Disaster Response Network</h3>
-          <p>A verified incident coordination system for reporting local emergencies, mapping needs, organizing resources and sharing trusted updates.</p>
-          <div class="tag-list"><span>Geospatial</span><span>Gemini</span><span>Realtime DB</span><span>Alerts</span></div>
-          <div class="card-footer">
-            <span>PUBLIC SAFETY · RESPONSE</span>
-            <button class="text-btn" data-prompt="disaster">Explore project ↗</button>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="health">
-          <div class="card-top">
-            <span class="card-index">PROJECT / 008</span>
-            <span class="difficulty difficulty-advanced">ADVANCED</span>
-          </div>
-          <div class="project-icon">⌗</div>
-          <h3>Clinical Research Navigator</h3>
-          <p>A research discovery workspace that indexes public research papers, compares findings and generates cited evidence summaries for researchers.</p>
-          <div class="tag-list"><span>Gemini</span><span>Research APIs</span><span>RAG</span><span>Citations</span></div>
-          <div class="card-footer">
-            <span>RESEARCH · KNOWLEDGE AI</span>
-            <button class="text-btn" data-prompt="research">Explore project ↗</button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- PROBLEMS -->
-    <section class="section problems-section" id="problems">
+    <!-- PROJECT LAB -->
+    <section class="section section-projects" id="projects">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head section-head-row">
           <div>
-            <div class="section-kicker">02 / PROBLEM DISCOVERY</div>
-            <h2>Real problems. <span class="gradient-text">Real impact.</span></h2>
-            <p>Start with evidence, understand the people affected, and build solutions around actual needs.</p>
+            <p class="section-kicker"><span class="kicker-num">01 /</span> PROJECT LAB</p>
+            <h2 class="section-title">Ideas worth <span class="text-cyan">building.</span></h2>
+            <p class="section-lead">Not another basic chatbot. Explore projects with real users, meaningful functionality and room to grow.</p>
           </div>
-          <span class="section-count">RESEARCH-INSPIRED</span>
+          <div class="section-head-aside">
+            <span class="section-count-pill"><span id="projectCount">8</span> projects</span>
+          </div>
         </div>
 
-        <div class="problem-list">
-
-          <article class="problem-item">
-            <div class="problem-number">01</div>
-            <div class="problem-content">
-              <span class="problem-domain">AGRICULTURE & INFORMATION ACCESS</span>
-              <h3>Farmers need better access to actionable agricultural information.</h3>
-              <p>Weather, pest, market and farm-planning information can be fragmented or difficult to act on. Design a localized decision-support system rather than another generic chatbot.</p>
-              <div class="problem-meta"><span>Potential users: Farmers, cooperatives, extension workers</span><a href="https://www.worldbank.org/ext/en/agriconnect/faq" target="_blank" rel="noopener">World Bank research ↗</a></div>
-            </div>
-            <button class="problem-build" data-prompt="krishi">Build this ↗</button>
-          </article>
-
-          <article class="problem-item">
-            <div class="problem-number">02</div>
-            <div class="problem-content">
-              <span class="problem-domain">LANGUAGE & DIGITAL INCLUSION</span>
-              <h3>Digital information is not equally accessible across languages.</h3>
-              <p>Many languages remain underrepresented online. Build tools for multilingual discovery, speech interfaces, local-language knowledge and accessible digital services.</p>
-              <div class="problem-meta"><span>Potential users: Regional-language communities, students, citizens</span><a href="https://www.unesco.org/en/articles/internet-access-unesco-and-icann-join-forces-improve-linguistic-diversity-online" target="_blank" rel="noopener">UNESCO research ↗</a></div>
-            </div>
-            <button class="problem-build" data-prompt="civic">Build this ↗</button>
-          </article>
-
-          <article class="problem-item">
-            <div class="problem-number">03</div>
-            <div class="problem-content">
-              <span class="problem-domain">ENVIRONMENT & MUNICIPAL SERVICES</span>
-              <h3>Waste generation is growing faster than sustainable management.</h3>
-              <p>Communities need better reporting, segregation awareness, collection visibility and operational coordination. Build a platform connecting residents and waste-management teams.</p>
-              <div class="problem-meta"><span>Potential users: Residents, municipalities, waste operators</span><a href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener">UNEP report ↗</a></div>
-            </div>
-            <button class="problem-build" data-prompt="waste">Build this ↗</button>
-          </article>
-
-          <article class="problem-item">
-            <div class="problem-number">04</div>
-            <div class="problem-content">
-              <span class="problem-domain">DISASTER PREPAREDNESS</span>
-              <h3>Warnings must translate into coordinated action.</h3>
-              <p>Early-warning systems need connected risk knowledge, monitoring, communication and preparedness. Explore a community-level platform for verified reports and resource coordination.</p>
-              <div class="problem-meta"><span>Potential users: Communities, responders, local authorities</span><a href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener">UNDRR report ↗</a></div>
-            </div>
-            <button class="problem-build" data-prompt="disaster">Build this ↗</button>
-          </article>
-
-          <article class="problem-item">
-            <div class="problem-number">05</div>
-            <div class="problem-content">
-              <span class="problem-domain">EDUCATION & KNOWLEDGE ACCESS</span>
-              <h3>Learning resources need to adapt to individual knowledge gaps.</h3>
-              <p>Students often work with disconnected notes, textbooks and assessments. Explore a system that maps learning outcomes, identifies gaps and creates explainable personalized study paths.</p>
-              <div class="problem-meta"><span>Potential users: Students, teachers, institutions</span><a href="https://www.unesco.org/en/global-roadmap-multilingualism" target="_blank" rel="noopener">UNESCO digital inclusion ↗</a></div>
-            </div>
-            <button class="problem-build" data-prompt="learning">Build this ↗</button>
-          </article>
-
+        <div class="project-controls">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="projectSearch" type="text" placeholder="Search projects..." aria-label="Search projects">
+          </div>
+          <div class="filter-bar" id="projectFilters">
+            <button class="filter-pill active" data-filter="all">All domains</button>
+            <button class="filter-pill" data-filter="education">Education</button>
+            <button class="filter-pill" data-filter="health">Health</button>
+            <button class="filter-pill" data-filter="agriculture">Agriculture</button>
+            <button class="filter-pill" data-filter="civic">Civic tech</button>
+            <button class="filter-pill" data-filter="environment">Environment</button>
+            <button class="filter-pill" data-filter="developer">Developer</button>
+          </div>
         </div>
 
-        <div class="research-note">
-          <span>RESEARCH NOTE</span>
-          These are problem areas derived from published institutional research, not claims that one software product alone can solve them. Validate the local need through interviews and field research before building.
+        <div class="bento-grid" id="projectGrid">
+          <!-- FEATURED -->
+          <article class="p-card p-featured" data-category="agriculture" data-name="Krishi Intelligence agriculture crop weather farmers">
+            <div class="p-visual p-visual-agri" aria-hidden="true">
+              <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <defs>
+                  <linearGradient id="agriGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1AE2FA" stop-opacity="0.25"/><stop offset="100%" stop-color="#1AE2FA" stop-opacity="0"/></linearGradient>
+                </defs>
+                <rect width="520" height="360" fill="transparent"/>
+                <circle cx="400" cy="100" r="140" fill="url(#agriGlow)"/>
+                <g stroke="#1AE2FA" stroke-width="1.2" fill="none" stroke-linecap="round">
+                  <path d="M120 300c0-70 30-120 90-150" opacity="0.9"/>
+                  <path d="M210 150c30 10 55 30 70 70" opacity="0.7"/>
+                  <path d="M210 150c-20 25-30 55-30 90" opacity="0.7"/>
+                  <path d="M175 210c-30 5-55 20-75 45" opacity="0.6"/>
+                  <path d="M175 210c20 15 35 35 45 65" opacity="0.6"/>
+                  <ellipse cx="280" cy="220" rx="18" ry="28" opacity="0.5"/>
+                  <path d="M280 248v52M260 300h40" opacity="0.5"/>
+                  <path d="M210 150c0-30 15-55 40-75" opacity="0.5"/>
+                  <circle cx="250" cy="75" r="18" opacity="0.4"/>
+                </g>
+                <g stroke="#8B9BB8" stroke-width="0.8" fill="none" opacity="0.55">
+                  <path d="M340 90h120M340 110h90M340 130h105"/>
+                  <rect x="330" y="75" width="150" height="75" rx="8" stroke-opacity="0.4"/>
+                  <circle cx="365" cy="230" r="45" stroke="#1AE2FA" stroke-opacity="0.35"/>
+                  <path d="M365 200v30l20 12" stroke="#1AE2FA" stroke-opacity="0.7"/>
+                  <path d="M320 275h90" stroke-opacity="0.4"/>
+                </g>
+                <g fill="#1AE2FA">
+                  <circle cx="210" cy="150" r="4"/><circle cx="175" cy="210" r="3"/><circle cx="280" cy="220" r="3" opacity="0.7"/>
+                  <circle cx="365" cy="230" r="3" opacity="0.8"/>
+                </g>
+                <text x="340" y="305" fill="#8B9BB8" font-size="9" font-family="DM Mono, monospace" letter-spacing="2" opacity="0.7">WEATHER ? CROP ? MARKET</text>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline">
+                <span class="p-index">PROJECT / 001</span>
+                <span class="p-diff p-diff-adv">ADVANCED</span>
+              </div>
+              <p class="p-kicker">FEATURED PROJECT</p>
+              <h3 class="p-title">Krishi Intelligence</h3>
+              <p class="p-desc">An intelligent agricultural decision-support platform combining weather, crop information, local market data and multilingual AI assistance.</p>
+              <div class="p-tags"><span>Gemini</span><span>Weather APIs</span><span>Maps</span><span>Firebase</span></div>
+              <div class="p-foot">
+                <span class="p-domain">AGRICULTURE ? AI</span>
+                <button class="p-link" data-prompt="krishi">Explore blueprint <span aria-hidden="true">?</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="health" data-name="Health Records Intelligence medical documents">
+            <div class="p-visual p-visual-health" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M160 45v90M115 90h90" opacity="0.25" stroke-width="18"/>
+                  <path d="M160 55v70M125 90h70" opacity="0.9"/>
+                  <rect x="70" y="40" width="60" height="78" rx="6" stroke="#8B9BB8" stroke-opacity="0.5" stroke-width="0.9"/>
+                  <path d="M82 58h36M82 72h28M82 86h32" stroke="#8B9BB8" stroke-opacity="0.5" stroke-width="0.9"/>
+                  <path d="M210 60l20 20 35-35" opacity="0.7"/>
+                </g>
+                <circle cx="250" cy="130" r="28" stroke="#1AE2FA" stroke-opacity="0.25" fill="none" stroke-width="0.9"/>
+                <circle cx="250" cy="130" r="3" fill="#1AE2FA"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">002</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">Health Records Intelligence</h3>
+              <p class="p-desc">A privacy-conscious document assistant that organizes medical records and explains medical terminology.</p>
+              <div class="p-tags"><span>Gemini</span><span>RAG</span><span>Firebase</span></div>
+              <div class="p-foot"><span class="p-domain">HEALTH ? DOCUMENT AI</span><button class="p-link" data-prompt="health">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="education" data-name="Personalized Learning OS education adaptive">
+            <div class="p-visual p-visual-edu" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M90 130V70l40-20 40 20v60" opacity="0.8"/>
+                  <path d="M90 70l40 20 40-20M130 90v60" opacity="0.8"/>
+                  <path d="M200 120l18-35 18 35 18-35 18 35" stroke="#8B9BB8" stroke-opacity="0.6"/>
+                  <circle cx="200" cy="120" r="3" fill="#1AE2FA" stroke="none"/><circle cx="272" cy="120" r="3" fill="#1AE2FA" stroke="none"/>
+                </g>
+                <path d="M200 145h72" stroke="#1AE2FA" stroke-opacity="0.25" stroke-width="8" stroke-linecap="round"/>
+                <path d="M200 145h48" stroke="#1AE2FA" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">003</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">Personalized Learning OS</h3>
+              <p class="p-desc">An adaptive learning environment that identifies knowledge gaps and tracks student progress.</p>
+              <div class="p-tags"><span>Gemini</span><span>RAG</span><span>Analytics</span></div>
+              <div class="p-foot"><span class="p-domain">EDUCATION ? AI</span><button class="p-link" data-prompt="learning">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="civic" data-name="JanSetu Civic Intelligence public services">
+            <div class="p-visual p-visual-civic" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M100 140V85l35-25 35 25v55" opacity="0.8"/>
+                  <path d="M170 140V100l30-20 30 20v40" stroke="#8B9BB8" stroke-opacity="0.6"/>
+                  <path d="M75 140h180" opacity="0.4"/>
+                  <path d="M122 115h26M122 130h26" opacity="0.5"/>
+                </g>
+                <circle cx="240" cy="65" r="22" stroke="#1AE2FA" stroke-opacity="0.5" fill="none"/>
+                <circle cx="240" cy="65" r="3" fill="#1AE2FA"/>
+                <path d="M240 87v20M228 107h24" stroke="#1AE2FA" stroke-opacity="0.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">004</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">JanSetu ? Civic Intelligence</h3>
+              <p class="p-desc">A multilingual civic platform that helps people discover public services and track requests.</p>
+              <div class="p-tags"><span>Gemini</span><span>Maps</span><span>RAG</span></div>
+              <div class="p-foot"><span class="p-domain">CIVIC TECH</span><button class="p-link" data-prompt="civic">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="environment" data-name="Urban Waste Intelligence environment smart city">
+            <div class="p-visual p-visual-env" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M150 55c-25 0-45 20-45 45 0 35 45 65 45 65s45-30 45-65c0-25-20-45-45-45z" opacity="0.8"/>
+                  <circle cx="150" cy="100" r="14" opacity="0.6"/>
+                  <path d="M225 75h30M225 90h22M225 105h28" stroke="#8B9BB8" stroke-opacity="0.5"/>
+                </g>
+                <path d="M70 150c20-20 40-20 60 0s40 20 60 0 40-20 60 0" stroke="#1AE2FA" stroke-opacity="0.25" fill="none"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">005</span><span class="p-diff p-diff-mid">INTERMEDIATE+</span></div>
+              <h3 class="p-title">Urban Waste Intelligence</h3>
+              <p class="p-desc">A community-powered waste reporting platform with image classification and route planning.</p>
+              <div class="p-tags"><span>Gemini Vision</span><span>Maps</span><span>Firebase</span></div>
+              <div class="p-foot"><span class="p-domain">ENVIRONMENT</span><button class="p-link" data-prompt="waste">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="developer" data-name="Repository Intelligence code developer tools">
+            <div class="p-visual p-visual-dev" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M120 70l-25 25 25 25M165 70l25 25-25 25M148 62l-12 66" opacity="0.9"/>
+                </g>
+                <g stroke="#8B9BB8" stroke-opacity="0.45" fill="none" stroke-width="0.9">
+                  <circle cx="240" cy="70" r="10"/><circle cx="210" cy="125" r="10"/><circle cx="270" cy="125" r="10"/>
+                  <path d="M233 78l-16 39M247 78l16 39M220 125h40"/>
+                </g>
+                <circle cx="240" cy="70" r="3" fill="#1AE2FA"/><circle cx="210" cy="125" r="3" fill="#1AE2FA" opacity="0.6"/><circle cx="270" cy="125" r="3" fill="#1AE2FA" opacity="0.6"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">006</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">Repository Intelligence</h3>
+              <p class="p-desc">An engineering assistant that maps codebases, explains architecture and traces dependencies.</p>
+              <div class="p-tags"><span>Gemini</span><span>Embeddings</span><span>GitHub</span></div>
+              <div class="p-foot"><span class="p-domain">DEVELOPER TOOLS</span><button class="p-link" data-prompt="repository">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="civic" data-name="Disaster Response Network emergency safety">
+            <div class="p-visual p-visual-disaster" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <path d="M160 45l55 95H105z" opacity="0.9"/>
+                  <path d="M160 78v28M160 116v2" stroke-width="1.8"/>
+                </g>
+                <g stroke="#8B9BB8" stroke-opacity="0.5" fill="none" stroke-width="0.9">
+                  <circle cx="245" cy="85" r="18"/><circle cx="245" cy="85" r="30" stroke-opacity="0.25"/>
+                  <path d="M245 103v20M233 123h24"/>
+                </g>
+                <path d="M75 140h40" stroke="#1AE2FA" stroke-opacity="0.3" stroke-width="1"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">007</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">Disaster Response Network</h3>
+              <p class="p-desc">A verified incident coordination system for reporting emergencies and organizing resources.</p>
+              <div class="p-tags"><span>Geospatial</span><span>Realtime</span><span>Alerts</span></div>
+              <div class="p-foot"><span class="p-domain">PUBLIC SAFETY</span><button class="p-link" data-prompt="disaster">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+
+          <article class="p-card" data-category="health" data-name="Clinical Research Navigator research papers">
+            <div class="p-visual p-visual-research" aria-hidden="true">
+              <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" class="p-illust">
+                <g stroke="#1AE2FA" fill="none" stroke-width="1.1" stroke-linecap="round">
+                  <circle cx="135" cy="85" r="28" opacity="0.8"/>
+                  <path d="M156 106l22 22" stroke-width="1.8"/>
+                </g>
+                <g stroke="#8B9BB8" stroke-opacity="0.5" fill="none" stroke-width="0.9">
+                  <path d="M200 60h60v80h-60z"/><path d="M212 78h36M212 92h28M212 106h32M212 120h20"/>
+                </g>
+                <circle cx="135" cy="85" r="4" fill="#1AE2FA"/>
+              </svg>
+            </div>
+            <div class="p-body">
+              <div class="p-topline"><span class="p-index">008</span><span class="p-diff p-diff-adv">ADVANCED</span></div>
+              <h3 class="p-title">Clinical Research Navigator</h3>
+              <p class="p-desc">A research workspace that indexes public papers and generates cited evidence summaries.</p>
+              <div class="p-tags"><span>Gemini</span><span>RAG</span><span>Citations</span></div>
+              <div class="p-foot"><span class="p-domain">RESEARCH ? AI</span><button class="p-link" data-prompt="research">Blueprint <span aria-hidden="true">?</span></button></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="project-empty" id="projectEmpty" hidden>
+          <p class="project-empty-title">No projects match this filter.</p>
+          <p class="project-empty-text">Try another domain or clear the search.</p>
+          <button class="btn-ghost btn-small" id="clearProjectFilters">Clear filters</button>
+        </div>
+
+        <div class="section-note">
+          <span class="section-note-label">NOTE</span>
+          <p>Every blueprint includes a problem statement, proposed features, and a copy-ready master development prompt.</p>
         </div>
       </div>
     </section>
 
-    <!-- PROMPTS -->
-    <section class="section container" id="prompts">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">03 / PROMPT ENGINEERING</div>
-          <h2>Think clearly. <span class="gradient-text">Build intentionally.</span></h2>
-          <p>Use these prompts as starting points. Give your AI coding agent context, constraints and measurable outcomes.</p>
+    <!-- PROBLEM DISCOVERY -->
+    <section class="section section-problems" id="problems">
+      <div class="container">
+        <div class="problem-layout">
+          <div class="problem-sticky">
+            <p class="section-kicker"><span class="kicker-num">02 /</span> DISCOVER</p>
+            <h2 class="section-title">Real problems.<br><span class="text-cyan">Real impact.</span></h2>
+            <p class="section-lead">Start with a problem, not a technology. These are real areas where thoughtful software can help.</p>
+            <div class="problem-sticky-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <p>Research-inspired problem areas. Validate locally before building.</p>
+            </div>
+            <div class="problem-nav" id="problemNav">
+              <button class="problem-nav-item active" data-problem-nav="0"><span>01</span>Agriculture</button>
+              <button class="problem-nav-item" data-problem-nav="1"><span>02</span>Digital inclusion</button>
+              <button class="problem-nav-item" data-problem-nav="2"><span>03</span>Urban environment</button>
+              <button class="problem-nav-item" data-problem-nav="3"><span>04</span>Disaster preparedness</button>
+              <button class="problem-nav-item" data-problem-nav="4"><span>05</span>Education</button>
+            </div>
+          </div>
+
+          <div class="problem-list" id="problemList">
+            <article class="problem-item" data-problem="0">
+              <button class="problem-trigger" aria-expanded="true" aria-controls="problem-body-0" id="problem-trigger-0">
+                <span class="problem-num">01</span>
+                <span class="problem-trigger-main">
+                  <span class="problem-domain">AGRICULTURE & INFORMATION ACCESS</span>
+                  <span class="problem-title">Farmers need better access to actionable agricultural information.</span>
+                </span>
+                <span class="problem-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="problem-body" id="problem-body-0" role="region" aria-labelledby="problem-trigger-0">
+                <div class="problem-body-inner">
+                  <p class="problem-desc">Weather, pest, market and farm-planning information can be fragmented or difficult to act on. Design a localized decision-support system rather than another generic chatbot.</p>
+                  <div class="problem-meta">
+                    <div class="problem-meta-block">
+                      <span class="meta-label">POTENTIAL USERS</span>
+                      <p>Farmers, cooperatives, extension workers</p>
+                    </div>
+                    <div class="problem-meta-block">
+                      <span class="meta-label">RESEARCH</span>
+                      <a href="https://www.worldbank.org/ext/en/agriconnect/faq" target="_blank" rel="noopener" class="meta-link">World Bank research <span aria-hidden="true">?</span></a>
+                    </div>
+                  </div>
+                  <div class="problem-actions">
+                    <button class="btn-primary btn-small" data-prompt="krishi">Build this <span aria-hidden="true">?</span></button>
+                    <span class="problem-related">Related: Krishi Intelligence</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="problem-item" data-problem="1">
+              <button class="problem-trigger" aria-expanded="false" aria-controls="problem-body-1" id="problem-trigger-1">
+                <span class="problem-num">02</span>
+                <span class="problem-trigger-main">
+                  <span class="problem-domain">LANGUAGE & DIGITAL INCLUSION</span>
+                  <span class="problem-title">Digital information is not equally accessible across languages.</span>
+                </span>
+                <span class="problem-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="problem-body" id="problem-body-1" role="region" aria-labelledby="problem-trigger-1">
+                <div class="problem-body-inner">
+                  <p class="problem-desc">Many languages remain underrepresented online. Build tools for multilingual discovery, speech interfaces, local-language knowledge and accessible digital services.</p>
+                  <div class="problem-meta">
+                    <div class="problem-meta-block">
+                      <span class="meta-label">POTENTIAL USERS</span>
+                      <p>Regional-language communities, students, citizens</p>
+                    </div>
+                    <div class="problem-meta-block">
+                      <span class="meta-label">RESEARCH</span>
+                      <a href="https://www.unesco.org/en/articles/internet-access-unesco-and-icann-join-forces-improve-linguistic-diversity-online" target="_blank" rel="noopener" class="meta-link">UNESCO research <span aria-hidden="true">?</span></a>
+                    </div>
+                  </div>
+                  <div class="problem-actions">
+                    <button class="btn-primary btn-small" data-prompt="civic">Build this <span aria-hidden="true">?</span></button>
+                    <span class="problem-related">Related: JanSetu ? Civic Intelligence</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="problem-item" data-problem="2">
+              <button class="problem-trigger" aria-expanded="false" aria-controls="problem-body-2" id="problem-trigger-2">
+                <span class="problem-num">03</span>
+                <span class="problem-trigger-main">
+                  <span class="problem-domain">ENVIRONMENT & MUNICIPAL SERVICES</span>
+                  <span class="problem-title">Waste generation is growing faster than sustainable management.</span>
+                </span>
+                <span class="problem-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="problem-body" id="problem-body-2" role="region" aria-labelledby="problem-trigger-2">
+                <div class="problem-body-inner">
+                  <p class="problem-desc">Communities need better reporting, segregation awareness, collection visibility and operational coordination. Build a platform connecting residents and waste-management teams.</p>
+                  <div class="problem-meta">
+                    <div class="problem-meta-block">
+                      <span class="meta-label">POTENTIAL USERS</span>
+                      <p>Residents, municipalities, waste operators</p>
+                    </div>
+                    <div class="problem-meta-block">
+                      <span class="meta-label">RESEARCH</span>
+                      <a href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener" class="meta-link">UNEP report <span aria-hidden="true">?</span></a>
+                    </div>
+                  </div>
+                  <div class="problem-actions">
+                    <button class="btn-primary btn-small" data-prompt="waste">Build this <span aria-hidden="true">?</span></button>
+                    <span class="problem-related">Related: Urban Waste Intelligence</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="problem-item" data-problem="3">
+              <button class="problem-trigger" aria-expanded="false" aria-controls="problem-body-3" id="problem-trigger-3">
+                <span class="problem-num">04</span>
+                <span class="problem-trigger-main">
+                  <span class="problem-domain">DISASTER PREPAREDNESS</span>
+                  <span class="problem-title">Warnings must translate into coordinated action.</span>
+                </span>
+                <span class="problem-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="problem-body" id="problem-body-3" role="region" aria-labelledby="problem-trigger-3">
+                <div class="problem-body-inner">
+                  <p class="problem-desc">Early-warning systems need connected risk knowledge, monitoring, communication and preparedness. Explore a community-level platform for verified reports and resource coordination.</p>
+                  <div class="problem-meta">
+                    <div class="problem-meta-block">
+                      <span class="meta-label">POTENTIAL USERS</span>
+                      <p>Communities, responders, local authorities</p>
+                    </div>
+                    <div class="problem-meta-block">
+                      <span class="meta-label">RESEARCH</span>
+                      <a href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener" class="meta-link">UNDRR report <span aria-hidden="true">?</span></a>
+                    </div>
+                  </div>
+                  <div class="problem-actions">
+                    <button class="btn-primary btn-small" data-prompt="disaster">Build this <span aria-hidden="true">?</span></button>
+                    <span class="problem-related">Related: Disaster Response Network</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="problem-item" data-problem="4">
+              <button class="problem-trigger" aria-expanded="false" aria-controls="problem-body-4" id="problem-trigger-4">
+                <span class="problem-num">05</span>
+                <span class="problem-trigger-main">
+                  <span class="problem-domain">EDUCATION & KNOWLEDGE ACCESS</span>
+                  <span class="problem-title">Learning resources need to adapt to individual knowledge gaps.</span>
+                </span>
+                <span class="problem-toggle" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="problem-body" id="problem-body-4" role="region" aria-labelledby="problem-trigger-4">
+                <div class="problem-body-inner">
+                  <p class="problem-desc">Students often work with disconnected notes, textbooks and assessments. Explore a system that maps learning outcomes, identifies gaps and creates explainable personalized study paths.</p>
+                  <div class="problem-meta">
+                    <div class="problem-meta-block">
+                      <span class="meta-label">POTENTIAL USERS</span>
+                      <p>Students, teachers, institutions</p>
+                    </div>
+                    <div class="problem-meta-block">
+                      <span class="meta-label">RESEARCH</span>
+                      <a href="https://www.unesco.org/en/global-roadmap-multilingualism" target="_blank" rel="noopener" class="meta-link">UNESCO digital inclusion <span aria-hidden="true">?</span></a>
+                    </div>
+                  </div>
+                  <div class="problem-actions">
+                    <button class="btn-primary btn-small" data-prompt="learning">Build this <span aria-hidden="true">?</span></button>
+                    <span class="problem-related">Related: Personalized Learning OS</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="section-note">
+          <span class="section-note-label">RESEARCH NOTE</span>
+          <p>These are problem areas derived from published institutional research, not claims that one software product alone can solve them. Validate the local need through interviews and field research before building.</p>
         </div>
       </div>
+    </section>
 
-      <div class="prompt-layout">
-        <div class="prompt-tabs">
-          <button class="prompt-tab active" data-tab="discovery">01 · Problem discovery</button>
-          <button class="prompt-tab" data-tab="architecture">02 · Architecture</button>
-          <button class="prompt-tab" data-tab="build">03 · Development</button>
-          <button class="prompt-tab" data-tab="review">04 · Code review</button>
-          <button class="prompt-tab" data-tab="deploy">05 · Deployment</button>
+    <!-- PROMPT STUDIO -->
+    <section class="section section-prompts" id="prompts">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker"><span class="kicker-num">03 /</span> PROMPT ENGINEERING</p>
+            <h2 class="section-title">Your engineering <span class="text-cyan">copilot.</span></h2>
+            <p class="section-lead">Use these prompts as starting points. Give your AI coding agent context, constraints and measurable outcomes.</p>
+          </div>
+          <div class="section-head-aside">
+            <span class="section-count-pill">Prompt Studio</span>
+          </div>
         </div>
 
-        <div class="prompt-panel">
-          <div class="prompt-panel-top">
-            <div>
-              <span class="section-kicker">COPY-READY PROMPT</span>
-              <h3 id="promptTitle">Understand the problem before coding</h3>
+        <div class="studio" id="promptStudio">
+          <div class="studio-sidebar">
+            <div class="studio-sidebar-label">LIBRARY</div>
+            <button class="studio-file active" data-tab="discovery">
+              <span class="studio-file-icon">?</span>
+              <span class="studio-file-name">discovery.prompt</span>
+              <span class="studio-file-meta">01</span>
+            </button>
+            <button class="studio-file" data-tab="architecture">
+              <span class="studio-file-icon">?</span>
+              <span class="studio-file-name">architecture.prompt</span>
+              <span class="studio-file-meta">02</span>
+            </button>
+            <button class="studio-file" data-tab="build">
+              <span class="studio-file-icon">?</span>
+              <span class="studio-file-name">development.prompt</span>
+              <span class="studio-file-meta">03</span>
+            </button>
+            <button class="studio-file" data-tab="review">
+              <span class="studio-file-icon">?</span>
+              <span class="studio-file-name">review.prompt</span>
+              <span class="studio-file-meta">04</span>
+            </button>
+            <button class="studio-file" data-tab="deploy">
+              <span class="studio-file-icon">?</span>
+              <span class="studio-file-name">deployment.prompt</span>
+              <span class="studio-file-meta">05</span>
+            </button>
+            <div class="studio-sidebar-note">
+              <p>Replace <code>[BRACKETS]</code> with your project context.</p>
             </div>
-            <span class="code-label">AI BUILDER</span>
           </div>
-          <pre class="prompt-code"><code id="promptText">Act as a product researcher and senior software engineer.
 
-I want to solve this problem:
-[DESCRIBE THE REAL PROBLEM]
-
-Do not start coding.
-
-First:
-1. Identify the target users and their actual pain points.
-2. Separate verified facts from assumptions.
-3. Suggest questions for user interviews.
-4. Analyze existing alternatives and their limitations.
-5. Define a realistic MVP and measurable success criteria.
-6. Identify privacy, safety and accessibility concerns.
-
-Return a structured product discovery document.
-Challenge weak assumptions instead of agreeing with everything.</code></pre>
-          <div class="prompt-panel-footer">
-            <span>Replace bracketed text with your project context.</span>
-            <button class="btn btn-primary copy-btn" id="copyPrompt">Copy prompt <span>⧉</span></button>
+          <div class="studio-main">
+            <div class="studio-tabbar">
+              <div class="studio-tab active" id="studioTab">
+                <span class="studio-tab-dot"></span>
+                <span id="studioTabName">discovery.prompt</span>
+              </div>
+              <div class="studio-tabbar-spacer"></div>
+              <div class="studio-actions">
+                <button class="studio-action" id="customizePrompt" aria-pressed="false" title="Edit prompt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  <span>Customize</span>
+                </button>
+                <button class="studio-action" id="exportPrompt" title="Export prompt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+                  <span>Export</span>
+                </button>
+                <button class="studio-action studio-action-primary" id="copyPrompt" title="Copy prompt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="studio-meta">
+              <span class="studio-meta-kicker">COPY-READY PROMPT</span>
+              <h3 class="studio-meta-title" id="promptTitle">Understand the problem before coding</h3>
+            </div>
+            <div class="studio-editor">
+              <div class="studio-gutter" id="studioGutter" aria-hidden="true"></div>
+              <div class="studio-code-wrap">
+                <pre class="studio-pre"><code id="promptText" class="studio-code"></code></pre>
+                <textarea class="studio-textarea" id="promptEditor" spellcheck="false" aria-label="Edit prompt" hidden></textarea>
+              </div>
+            </div>
+            <div class="studio-statusbar">
+              <div class="studio-status-left">
+                <span class="status-item"><span class="status-dot"></span>Prompt Studio</span>
+                <span class="status-item" id="studioLang">Plain text</span>
+              </div>
+              <div class="studio-status-right">
+                <span class="status-item" id="studioLines">0 lines</span>
+                <span class="status-item" id="studioChars">0 chars</span>
+                <span class="status-item status-ready">Ready</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- TOOLKIT -->
-    <section class="section toolkit-section" id="toolkit">
+    <section class="section section-toolkit" id="toolkit">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head section-head-row">
           <div>
-            <div class="section-kicker">04 / DEVELOPER TOOLKIT</div>
-            <h2>Your builder <span class="gradient-text">stack.</span></h2>
-            <p>A Google-first toolkit for planning, coding, integrating AI and shipping applications.</p>
+            <p class="section-kicker"><span class="kicker-num">04 /</span> DEVELOPER TOOLKIT</p>
+            <h2 class="section-title">Everything you need <span class="text-cyan">to build.</span></h2>
+            <p class="section-lead">A Google-first toolkit for planning, coding, integrating AI and shipping applications.</p>
           </div>
-          <span class="section-count">TOOLS & DOCUMENTATION</span>
         </div>
 
-        <div class="tool-grid">
-          <a class="tool-card featured-tool" href="https://antigravity.google/" target="_blank" rel="noopener">
-            <span class="tool-category">AI DEVELOPMENT ENVIRONMENT</span>
-            <div class="tool-icon"><img src="assets/logos/google-g.png" alt="Google logo"></div>
-            <h3>Google Antigravity</h3>
-            <p>Agent-assisted coding, project implementation, debugging and development workflows.</p>
-            <span class="tool-link">Explore Antigravity ↗</span>
-          </a>
+        <div class="toolkit-layout">
+          <div class="ecosystem" id="ecosystem">
+            <div class="ecosystem-map">
+              <svg class="ecosystem-svg" viewBox="0 0 600 520" aria-hidden="true">
+                <defs>
+                  <radialGradient id="ecoGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#1AE2FA" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#1AE2FA" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="300" cy="260" r="210" fill="none" stroke="#8B9BB8" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="4 6"/>
+                <circle cx="300" cy="260" r="130" fill="none" stroke="#8B9BB8" stroke-opacity="0.08" stroke-width="1"/>
+                <circle cx="300" cy="260" r="160" fill="url(#ecoGlow)"/>
+                <!-- lines from center to tools (positions match node centers) -->
+                <g class="eco-lines" stroke="#1AE2FA" stroke-opacity="0.22" stroke-width="1">
+                  <line x1="300" y1="260" x2="300" y2="70" data-eco-line="antigravity"/>
+                  <line x1="300" y1="260" x2="470" y2="110" data-eco-line="aistudio"/>
+                  <line x1="300" y1="260" x2="530" y2="280" data-eco-line="gemini"/>
+                  <line x1="300" y1="260" x2="450" y2="440" data-eco-line="firebase"/>
+                  <line x1="300" y1="260" x2="300" y2="480" data-eco-line="cloudrun"/>
+                  <line x1="300" y1="260" x2="150" y2="440" data-eco-line="github"/>
+                  <line x1="300" y1="260" x2="70" y2="280" data-eco-line="maps"/>
+                  <line x1="300" y1="260" x2="130" y2="110" data-eco-line="functioncalling"/>
+                </g>
+                <!-- core -->
+                <g class="eco-core">
+                  <circle cx="300" cy="260" r="58" fill="#0E1E3A" stroke="#1AE2FA" stroke-opacity="0.7" stroke-width="1.4"/>
+                  <circle cx="300" cy="260" r="70" fill="none" stroke="#1AE2FA" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="5 6" class="eco-orbit"/>
+                  <text x="300" y="252" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Your</text>
+                  <text x="300" y="272" text-anchor="middle" fill="#1AE2FA" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Product</text>
+                  <text x="300" y="294" text-anchor="middle" fill="#8B9BB8" font-family="DM Mono, monospace" font-size="8" letter-spacing="2">BUILDER STACK</text>
+                </g>
+                <!-- tool nodes -->
+                <g class="eco-node" data-eco="antigravity" transform="translate(300,70)">
+                  <circle r="34" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/google-g.png" x="-12" y="-12" width="24" height="24"/>
+                  <text x="0" y="54" text-anchor="middle" class="eco-label">Antigravity</text>
+                </g>
+                <g class="eco-node" data-eco="aistudio" transform="translate(470,110)">
+                  <circle r="32" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/google-g.png" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="52" text-anchor="middle" class="eco-label">AI Studio</text>
+                </g>
+                <g class="eco-node" data-eco="gemini" transform="translate(530,280)">
+                  <circle r="32" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/googlegemini.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="52" text-anchor="middle" class="eco-label">Gemini API</text>
+                </g>
+                <g class="eco-node" data-eco="firebase" transform="translate(450,440)">
+                  <circle r="32" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/firebase.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="52" text-anchor="middle" class="eco-label">Firebase</text>
+                </g>
+                <g class="eco-node" data-eco="cloudrun" transform="translate(300,480)">
+                  <circle r="30" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/googlecloud.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="50" text-anchor="middle" class="eco-label">Cloud Run</text>
+                </g>
+                <g class="eco-node" data-eco="github" transform="translate(150,440)">
+                  <circle r="32" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/github.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="52" text-anchor="middle" class="eco-label">GitHub</text>
+                </g>
+                <g class="eco-node" data-eco="maps" transform="translate(70,280)">
+                  <circle r="30" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/googlemaps.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="50" text-anchor="middle" class="eco-label">Maps</text>
+                </g>
+                <g class="eco-node" data-eco="functioncalling" transform="translate(130,110)">
+                  <circle r="30" fill="#111D36" stroke="#8B9BB8" stroke-opacity="0.4" stroke-width="1"/>
+                  <image href="assets/logos/googlegemini.svg" x="-11" y="-11" width="22" height="22"/>
+                  <text x="0" y="50" text-anchor="middle" class="eco-label">Function Calling</text>
+                </g>
+              </svg>
+            </div>
+            <div class="ecosystem-detail" id="ecoDetail">
+              <p class="eco-detail-kicker" id="ecoKicker">TOOLKIT</p>
+              <h3 class="eco-detail-title" id="ecoTitle">Hover a tool to explore</h3>
+              <p class="eco-detail-desc" id="ecoDesc">See how each tool fits into the builder stack ? from planning and coding to deployment.</p>
+              <div class="eco-detail-meta" id="ecoMeta">
+                <span class="eco-meta-tag">8 tools</span>
+                <span class="eco-meta-tag">Google-first</span>
+              </div>
+              <a class="eco-detail-link" id="ecoLink" href="https://aistudio.google.com/" target="_blank" rel="noopener">
+                <span id="ecoLinkText">Open AI Studio</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
 
-          <a class="tool-card" href="https://aistudio.google.com/" target="_blank" rel="noopener">
-            <span class="tool-category">MODEL PLAYGROUND</span>
-            <div class="tool-icon"><img src="assets/logos/google-g.png" alt="Google logo"></div>
-            <h3>Google AI Studio</h3>
-            <p>Experiment with Gemini models, test prompts and prototype AI experiences.</p>
-            <span class="tool-link">Open AI Studio ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">
-            <span class="tool-category">AI INTEGRATION</span>
-            <div class="tool-icon"><img src="assets/logos/googlegemini.svg" alt="Gemini logo"></div>
-            <h3>Gemini API</h3>
-            <p>Connect model capabilities to your own applications through APIs.</p>
-            <span class="tool-link">Read documentation ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://firebase.google.com/docs" target="_blank" rel="noopener">
-            <span class="tool-category">BACKEND PLATFORM</span>
-            <div class="tool-icon"><img src="assets/logos/firebase.svg" alt="Firebase logo"></div>
-            <h3>Firebase</h3>
-            <p>Authentication, Firestore, storage and application services.</p>
-            <span class="tool-link">Explore Firebase ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://cloud.google.com/run/docs" target="_blank" rel="noopener">
-            <span class="tool-category">DEPLOYMENT</span>
-            <div class="tool-icon"><img src="assets/logos/googlecloud.svg" alt="Google Cloud logo"></div>
-            <h3>Google Cloud Run</h3>
-            <p>Deploy containerized services and backend applications.</p>
-            <span class="tool-link">Read documentation ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://github.com/" target="_blank" rel="noopener">
-            <span class="tool-category">VERSION CONTROL</span>
-            <div class="tool-icon github-tool-icon"><img src="assets/logos/github.svg" alt="GitHub logo"></div>
-            <h3>GitHub</h3>
-            <p>Manage repositories, track changes and collaborate with developers.</p>
-            <span class="tool-link">Explore GitHub ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://developers.google.com/maps" target="_blank" rel="noopener">
-            <span class="tool-category">GEOSPATIAL</span>
-            <div class="tool-icon"><img src="assets/logos/googlemaps.svg" alt="Google Maps Platform logo"></div>
-            <h3>Google Maps Platform</h3>
-            <p>Build location-aware applications and mapping experiences.</p>
-            <span class="tool-link">Explore Maps ↗</span>
-          </a>
-
-          <a class="tool-card" href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener">
-            <span class="tool-category">AGENT WORKFLOWS</span>
-            <div class="tool-icon"><img src="assets/logos/googlegemini.svg" alt="Gemini logo"></div>
-            <h3>Gemini Function Calling</h3>
-            <p>Connect model decisions to application-defined tools and functions.</p>
-            <span class="tool-link">Read documentation ↗</span>
-          </a>
+          <!-- Accessible/mobile tool directory (also source of truth) -->
+          <div class="tool-directory" id="toolDirectory">
+            <button class="tool-row" data-tool="antigravity">
+              <span class="tool-row-icon"><img src="assets/logos/google-g.png" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">AI DEVELOPMENT ENVIRONMENT</span><strong>Google Antigravity</strong><small>Agent-assisted coding, implementation, debugging and workflows.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="aistudio">
+              <span class="tool-row-icon"><img src="assets/logos/google-g.png" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">MODEL PLAYGROUND</span><strong>Google AI Studio</strong><small>Experiment with Gemini models, test prompts and prototype AI experiences.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="gemini">
+              <span class="tool-row-icon"><img src="assets/logos/googlegemini.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">AI INTEGRATION</span><strong>Gemini API</strong><small>Connect model capabilities to your own applications through APIs.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="firebase">
+              <span class="tool-row-icon"><img src="assets/logos/firebase.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">BACKEND PLATFORM</span><strong>Firebase</strong><small>Authentication, Firestore, storage and application services.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="cloudrun">
+              <span class="tool-row-icon"><img src="assets/logos/googlecloud.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">DEPLOYMENT</span><strong>Google Cloud Run</strong><small>Deploy containerized services and backend applications.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="github">
+              <span class="tool-row-icon tool-row-icon-dark"><img src="assets/logos/github.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">VERSION CONTROL</span><strong>GitHub</strong><small>Manage repositories, track changes and collaborate with developers.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="maps">
+              <span class="tool-row-icon"><img src="assets/logos/googlemaps.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">GEOSPATIAL</span><strong>Google Maps Platform</strong><small>Build location-aware applications and mapping experiences.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+            <button class="tool-row" data-tool="functioncalling">
+              <span class="tool-row-icon"><img src="assets/logos/googlegemini.svg" alt=""></span>
+              <span class="tool-row-main"><span class="tool-row-cat">AGENT WORKFLOWS</span><strong>Gemini Function Calling</strong><small>Connect model decisions to application-defined tools and functions.</small></span>
+              <span class="tool-row-arrow" aria-hidden="true">?</span>
+            </button>
+          </div>
         </div>
 
         <div class="free-tier-note">
-          <strong>About free tiers:</strong> Availability, quotas, model access, regional support and billing conditions change. Always check official pricing. Never expose API keys in frontend code.
-          <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing ↗</a>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <p><strong>About free tiers:</strong> Availability, quotas, model access, regional support and billing conditions change. Always check official pricing. Never expose API keys in frontend code. <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Gemini API pricing <span aria-hidden="true">?</span></a></p>
         </div>
       </div>
     </section>
 
     <!-- ROADMAP -->
-    <section class="section container" id="roadmap">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">05 / BUILD ROADMAP</div>
-          <h2>From zero to <span class="gradient-text">shipped.</span></h2>
-          <p>A practical sequence you can follow for your first serious AI-powered product.</p>
+    <section class="section section-roadmap" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker"><span class="kicker-num">05 /</span> BUILD ROADMAP</p>
+          <h2 class="section-title">From idea to <span class="text-cyan">production.</span></h2>
+          <p class="section-lead">A practical sequence you can follow for your first serious AI-powered product.</p>
         </div>
-      </div>
 
-      <div class="roadmap">
-        <article class="roadmap-step">
-          <span class="roadmap-number">01</span>
-          <div><h3>Discover</h3><p>Interview users, understand the pain point, research alternatives and validate demand.</p><span>OUTPUT: PROBLEM BRIEF</span></div>
-        </article>
-        <article class="roadmap-step">
-          <span class="roadmap-number">02</span>
-          <div><h3>Design</h3><p>Define user journeys, feature priorities, data requirements and architecture.</p><span>OUTPUT: PRODUCT SPECIFICATION</span></div>
-        </article>
-        <article class="roadmap-step">
-          <span class="roadmap-number">03</span>
-          <div><h3>Build</h3><p>Use Antigravity to implement features incrementally. Review every important code change.</p><span>OUTPUT: WORKING MVP</span></div>
-        </article>
-        <article class="roadmap-step">
-          <span class="roadmap-number">04</span>
-          <div><h3>Integrate</h3><p>Connect Gemini API, databases, authentication and external services securely.</p><span>OUTPUT: CONNECTED PRODUCT</span></div>
-        </article>
-        <article class="roadmap-step">
-          <span class="roadmap-number">05</span>
-          <div><h3>Validate</h3><p>Test real workflows, edge cases, accessibility, privacy and security.</p><span>OUTPUT: VERIFIED RELEASE</span></div>
-        </article>
-        <article class="roadmap-step">
-          <span class="roadmap-number">06</span>
-          <div><h3>Ship & Learn</h3><p>Deploy, collect feedback, monitor usage and improve based on evidence.</p><span>OUTPUT: LIVE PRODUCT</span></div>
-        </article>
+        <div class="roadmap" id="roadmapTimeline">
+          <div class="roadmap-rail" aria-hidden="true">
+            <div class="roadmap-rail-fill" id="roadmapFill"></div>
+          </div>
+
+          <article class="roadmap-step" data-step="1">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">01</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">DISCOVER</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-1" id="roadmap-trigger-1">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Understand the problem.</h3>
+              <p class="roadmap-desc">Interview users, understand the pain point, research alternatives and validate demand.</p>
+              <div class="roadmap-body" id="roadmap-body-1" role="region" aria-labelledby="roadmap-trigger-1">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Identify target users and context</li>
+                    <li><span class="check">?</span>Run 3?5 user interviews</li>
+                    <li><span class="check">?</span>Map existing alternatives and gaps</li>
+                    <li><span class="check">?</span>Define a clear problem statement</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Problem brief</div>
+            </div>
+          </article>
+
+          <article class="roadmap-step" data-step="2">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">02</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">DESIGN</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-2" id="roadmap-trigger-2">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Plan your architecture.</h3>
+              <p class="roadmap-desc">Define user journeys, feature priorities, data requirements and architecture.</p>
+              <div class="roadmap-body" id="roadmap-body-2" role="region" aria-labelledby="roadmap-trigger-2">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Map the core user journey</li>
+                    <li><span class="check">?</span>Prioritize MVP features</li>
+                    <li><span class="check">?</span>Design data model and APIs</li>
+                    <li><span class="check">?</span>Define security and privacy boundaries</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Product specification</div>
+            </div>
+          </article>
+
+          <article class="roadmap-step" data-step="3">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">03</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">BUILD</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-3" id="roadmap-trigger-3">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Create a working MVP.</h3>
+              <p class="roadmap-desc">Use Antigravity to implement features incrementally. Review every important code change.</p>
+              <div class="roadmap-body" id="roadmap-body-3" role="region" aria-labelledby="roadmap-trigger-3">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Set up repo and project structure</li>
+                    <li><span class="check">?</span>Build one feature at a time</li>
+                    <li><span class="check">?</span>Review AI-generated code carefully</li>
+                    <li><span class="check">?</span>Handle errors and empty states</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Working MVP</div>
+            </div>
+          </article>
+
+          <article class="roadmap-step" data-step="4">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">04</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">INTEGRATE</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-4" id="roadmap-trigger-4">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Connect AI and services.</h3>
+              <p class="roadmap-desc">Connect Gemini API, databases, authentication and external services securely.</p>
+              <div class="roadmap-body" id="roadmap-body-4" role="region" aria-labelledby="roadmap-trigger-4">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Integrate Gemini API server-side</li>
+                    <li><span class="check">?</span>Set up auth and database</li>
+                    <li><span class="check">?</span>Connect external APIs safely</li>
+                    <li><span class="check">?</span>Keep secrets out of frontend</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Connected product</div>
+            </div>
+          </article>
+
+          <article class="roadmap-step" data-step="5">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">05</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">VALIDATE</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-5" id="roadmap-trigger-5">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Test your implementation.</h3>
+              <p class="roadmap-desc">Test real workflows, edge cases, accessibility, privacy and security.</p>
+              <div class="roadmap-body" id="roadmap-body-5" role="region" aria-labelledby="roadmap-trigger-5">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Test core user flows end-to-end</li>
+                    <li><span class="check">?</span>Check edge cases and failures</li>
+                    <li><span class="check">?</span>Review accessibility and privacy</li>
+                    <li><span class="check">?</span>Fix issues before release</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Verified release</div>
+            </div>
+          </article>
+
+          <article class="roadmap-step" data-step="6">
+            <div class="roadmap-marker">
+              <span class="roadmap-num">06</span>
+            </div>
+            <div class="roadmap-card">
+              <div class="roadmap-card-top">
+                <p class="roadmap-phase">SHIP & LEARN</p>
+                <button class="roadmap-expand" aria-expanded="false" aria-controls="roadmap-body-6" id="roadmap-trigger-6">
+                  <span class="roadmap-expand-label">Details</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <h3 class="roadmap-title">Deploy and improve.</h3>
+              <p class="roadmap-desc">Deploy, collect feedback, monitor usage and improve based on evidence.</p>
+              <div class="roadmap-body" id="roadmap-body-6" role="region" aria-labelledby="roadmap-trigger-6">
+                <div class="roadmap-body-inner">
+                  <ul class="roadmap-checklist">
+                    <li><span class="check">?</span>Deploy to a real environment</li>
+                    <li><span class="check">?</span>Monitor errors and usage</li>
+                    <li><span class="check">?</span>Collect real user feedback</li>
+                    <li><span class="check">?</span>Iterate based on evidence</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="roadmap-deliverable"><span>OUTPUT</span> Live product</div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- RESOURCES -->
-    <section class="section resources-section" id="resources">
+    <!-- LEARNING LIBRARY -->
+    <section class="section section-library" id="resources">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head section-head-row">
           <div>
-            <div class="section-kicker">06 / LEARNING LIBRARY</div>
-            <h2>Keep <span class="gradient-text">exploring.</span></h2>
-            <p>Official documentation and references to continue learning beyond this masterclass.</p>
+            <p class="section-kicker"><span class="kicker-num">06 /</span> LEARNING LIBRARY</p>
+            <h2 class="section-title">Never stop <span class="text-cyan">learning.</span></h2>
+            <p class="section-lead">Official documentation and references to continue learning beyond this masterclass.</p>
           </div>
         </div>
 
-        <div class="resource-list">
-          <a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener"><span>01</span><div><strong>Gemini API documentation</strong><small>Models, API integration and capabilities</small></div><b>↗</b></a>
-          <a href="https://ai.google.dev/gemini-api/docs/embeddings" target="_blank" rel="noopener"><span>02</span><div><strong>Embeddings</strong><small>Semantic search and retrieval foundations</small></div><b>↗</b></a>
-          <a href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener"><span>03</span><div><strong>Function calling</strong><small>Connect AI to tools and application functions</small></div><b>↗</b></a>
-          <a href="https://firebase.google.com/docs" target="_blank" rel="noopener"><span>04</span><div><strong>Firebase documentation</strong><small>Backend, authentication and databases</small></div><b>↗</b></a>
-          <a href="https://docs.github.com/" target="_blank" rel="noopener"><span>05</span><div><strong>GitHub documentation</strong><small>Version control and collaboration</small></div><b>↗</b></a>
-          <a href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span>06</span><div><strong>MDN Web Docs</strong><small>HTML, CSS and JavaScript fundamentals</small></div><b>↗</b></a>
-          <a href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener"><span>07</span><div><strong>UNEP — Waste Management Outlook</strong><small>Environmental problem research</small></div><b>↗</b></a>
-          <a href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener"><span>08</span><div><strong>UNDRR — Early Warning Systems</strong><small>Disaster preparedness research</small></div><b>↗</b></a>
+        <div class="library-layout">
+          <div class="library-cats" id="libraryCats">
+            <button class="library-cat active" data-lib="all">
+              <span class="library-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              </span>
+              <span class="library-cat-text"><strong>All resources</strong><small>Everything in one place</small></span>
+              <span class="library-cat-count">8</span>
+            </button>
+            <button class="library-cat" data-lib="ai">
+              <span class="library-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v3M12 18v3M4.2 7.2l2.1 1.2M17.7 15.6l2.1 1.2M3 12h3M18 12h3M4.2 16.8l2.1-1.2M17.7 8.4l2.1-1.2"/><circle cx="12" cy="12" r="3.5"/></svg>
+              </span>
+              <span class="library-cat-text"><strong>AI Fundamentals</strong><small>Models, prompting and integration</small></span>
+              <span class="library-cat-count">3</span>
+            </button>
+            <button class="library-cat" data-lib="engineering">
+              <span class="library-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10"/></svg>
+              </span>
+              <span class="library-cat-text"><strong>Engineering</strong><small>Architecture, dev and testing</small></span>
+              <span class="library-cat-count">2</span>
+            </button>
+            <button class="library-cat" data-lib="backend">
+              <span class="library-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/><path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg>
+              </span>
+              <span class="library-cat-text"><strong>Backend & Deploy</strong><small>Databases, cloud and infra</small></span>
+              <span class="library-cat-count">1</span>
+            </button>
+            <button class="library-cat" data-lib="research">
+              <span class="library-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3M9 13h6M9 17h4"/></svg>
+              </span>
+              <span class="library-cat-text"><strong>Research Library</strong><small>Real-world problems and references</small></span>
+              <span class="library-cat-count">2</span>
+            </button>
+          </div>
+
+          <div class="library-main">
+            <div class="library-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="librarySearch" type="text" placeholder="Search documentation and resources..." aria-label="Search resources">
+            </div>
+            <div class="library-list" id="libraryList">
+              <a class="lib-item" href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener" data-lib-cat="ai" data-lib-name="Gemini API documentation models integration">
+                <span class="lib-num">01</span>
+                <span class="lib-main"><strong>Gemini API documentation</strong><small>Models, API integration and capabilities</small></span>
+                <span class="lib-tag">AI</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://ai.google.dev/gemini-api/docs/embeddings" target="_blank" rel="noopener" data-lib-cat="ai" data-lib-name="Embeddings semantic search retrieval">
+                <span class="lib-num">02</span>
+                <span class="lib-main"><strong>Embeddings</strong><small>Semantic search and retrieval foundations</small></span>
+                <span class="lib-tag">AI</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://ai.google.dev/gemini-api/docs/function-calling" target="_blank" rel="noopener" data-lib-cat="ai" data-lib-name="Function calling tools agents">
+                <span class="lib-num">03</span>
+                <span class="lib-main"><strong>Function calling</strong><small>Connect AI to tools and application functions</small></span>
+                <span class="lib-tag">AI</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://firebase.google.com/docs" target="_blank" rel="noopener" data-lib-cat="backend" data-lib-name="Firebase documentation backend auth database">
+                <span class="lib-num">04</span>
+                <span class="lib-main"><strong>Firebase documentation</strong><small>Backend, authentication and databases</small></span>
+                <span class="lib-tag">Backend</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://docs.github.com/" target="_blank" rel="noopener" data-lib-cat="engineering" data-lib-name="GitHub documentation version control collaboration">
+                <span class="lib-num">05</span>
+                <span class="lib-main"><strong>GitHub documentation</strong><small>Version control and collaboration</small></span>
+                <span class="lib-tag">Engineering</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://developer.mozilla.org/" target="_blank" rel="noopener" data-lib-cat="engineering" data-lib-name="MDN Web Docs HTML CSS JavaScript">
+                <span class="lib-num">06</span>
+                <span class="lib-main"><strong>MDN Web Docs</strong><small>HTML, CSS and JavaScript fundamentals</small></span>
+                <span class="lib-tag">Engineering</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://www.unep.org/ietc/resources/report/global-waste-management-outlook-2024" target="_blank" rel="noopener" data-lib-cat="research" data-lib-name="UNEP Waste Management Outlook environment">
+                <span class="lib-num">07</span>
+                <span class="lib-main"><strong>UNEP ? Waste Management Outlook</strong><small>Environmental problem research</small></span>
+                <span class="lib-tag">Research</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+              <a class="lib-item" href="https://www.undrr.org/reports/global-status-mhews-2026" target="_blank" rel="noopener" data-lib-cat="research" data-lib-name="UNDRR Early Warning Systems disaster preparedness">
+                <span class="lib-num">08</span>
+                <span class="lib-main"><strong>UNDRR ? Early Warning Systems</strong><small>Disaster preparedness research</small></span>
+                <span class="lib-tag">Research</span>
+                <span class="lib-arrow" aria-hidden="true">?</span>
+              </a>
+            </div>
+            <div class="library-empty" id="libraryEmpty" hidden>No resources match your search.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="final-cta container">
-      <div class="cta-box">
-        <div class="section-kicker">YOUR NEXT STEP</div>
-        <h2>Ideas are everywhere.<br><span class="gradient-text">Builders make them real.</span></h2>
-        <p>Choose one problem. Talk to real users. Build a solution. Share what you create.</p>
-        <a href="#projects" class="btn btn-primary">Start your first project ↗</a>
-        <div class="cta-brand">VASUDEV AI <span>·</span> WHERE INTELLIGENCE MEETS INNOVATION</div>
+    <!-- FINAL CTA -->
+    <section class="final-cta" id="start">
+      <div class="final-cta-bg" aria-hidden="true">
+        <div class="final-cta-grid"></div>
+        <div class="final-cta-glow"></div>
+      </div>
+      <div class="container final-cta-inner">
+        <p class="section-kicker section-kicker-center"><span class="kicker-num">07 /</span> YOUR NEXT STEP</p>
+        <h2 class="final-cta-title">
+          <span>Your next build</span>
+          <span class="text-cyan">starts here.</span>
+        </h2>
+        <p class="final-cta-lead">Ideas are everywhere. Builders make them real. Choose one problem, talk to real users, build a solution, and share what you create.</p>
+        <div class="final-cta-actions">
+          <a href="#projects" class="btn-primary">
+            <span>Start building</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="#prompts" class="btn-ghost">
+            <span>Open Prompt Studio</span>
+          </a>
+        </div>
+        <p class="final-cta-brand">VASUDEV AI <span class="brand-dot">?</span> WHERE INTELLIGENCE MEETS INNOVATION</p>
       </div>
     </section>
-
   </main>
 
-  <!-- PROMPT MODAL -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-      <span class="section-kicker">PROJECT BLUEPRINT</span>
-      <h2 id="modalTitle">Project blueprint</h2>
-      <p id="modalDescription"></p>
-
-      <div class="modal-block">
-        <span>PROPOSED FEATURES</span>
-        <ul id="modalFeatures"></ul>
-      </div>
-
-      <div class="modal-block">
-        <span>MASTER DEVELOPMENT PROMPT</span>
-        <pre><code id="modalPrompt"></code></pre>
-        <button class="btn btn-primary" id="copyProjectPrompt">Copy development prompt ⧉</button>
-      </div>
-    </div>
-  </div>
-
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="site-footer">
+    <div class="footer-perspective" aria-hidden="true">
+      <div class="footer-grid"></div>
+    </div>
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=828&q=75" alt="Vasudev AI">
-        <span>Vasudev AI</span>
+      <div class="footer-top">
+        <div class="footer-brand-block">
+          <div class="footer-brand">
+            <img src="https://www.vasudevai.in/_next/image?url=%2Fvasudev-ai-hero.webp&w=256&q=75" alt="Vasudev AI" class="footer-logo">
+            <div>
+              <div class="footer-brand-name">VASUDEV AI</div>
+              <div class="footer-brand-sub">BUILDER EDITION 2026</div>
+            </div>
+          </div>
+          <p class="footer-tagline">Where Intelligence Meets Innovation.</p>
+          <p class="footer-note">A community learning resource for builders who want to create meaningful AI products.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <p class="footer-col-title">EXPLORE</p>
+            <a href="#projects">Project Lab</a>
+            <a href="#problems">Problem Discovery</a>
+            <a href="#prompts">Prompt Studio</a>
+            <a href="#roadmap">Build Roadmap</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">RESOURCES</p>
+            <a href="#toolkit">Developer Toolkit</a>
+            <a href="#resources">Learning Library</a>
+            <a href="https://www.vasudevai.in/" target="_blank" rel="noopener">vasudevai.in ?</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">BUILDER KIT</p>
+            <p class="footer-meta">By Vasudev AI</p>
+            <p class="footer-meta">KRYPTON Edition</p>
+            <p class="footer-meta footer-meta-accent">Stop prompting. Start building.</p>
+          </div>
+        </div>
       </div>
-      <p>Where Intelligence Meets Innovation.</p>
       <div class="footer-bottom">
-        <span>© 2026 Vasudev AI. Community learning resource.</span>
-        <a href="https://www.vasudevai.in/" target="_blank" rel="noopener">vasudevai.in ↗</a>
+        <span>? 2026 Vasudev AI. Community learning resource.</span>
+        <span class="footer-bottom-right">Built for real creators.</span>
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  <!-- PROJECT MODAL -->
+  <div class="modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-chrome">
+        <div class="modal-chrome-left">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+          <span class="modal-chrome-title">project-blueprint.md</span>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close blueprint">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <p class="section-kicker"><span class="kicker-num">/</span> PROJECT BLUEPRINT</p>
+        <h2 class="modal-title" id="modalTitle">Project blueprint</h2>
+        <p class="modal-desc" id="modalDescription"></p>
 
+        <div class="modal-block">
+          <p class="modal-block-label">PROPOSED FEATURES</p>
+          <ul class="modal-features" id="modalFeatures"></ul>
+        </div>
+
+        <div class="modal-block">
+          <div class="modal-block-head">
+            <p class="modal-block-label">MASTER DEVELOPMENT PROMPT</p>
+            <button class="btn-primary btn-small" id="copyProjectPrompt">
+              <span>Copy prompt</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <pre class="modal-pre"><code id="modalPrompt"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
